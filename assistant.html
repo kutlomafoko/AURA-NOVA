@@ -1,1 +1,169 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#050b1a"><title>AURA Assistant | AURA NOVA</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png" type="image/png"><link rel="stylesheet" href="style.css"><script defer src="script.js"></script><script defer src="games.js"></script></head><body data-page="assistant"><div class="app-shell"><aside class="sidebar glass"><a class="brand-mark" href="index.html"><span class="brand-orbit">✧</span></a><nav class="side-nav"><a class="nav-link " href="index.html"><span>⌂</span><small>Home</small></a><a class="nav-link " href="games.html"><span>♧</span><small>Games</small></a><a class="nav-link active" href="assistant.html"><span>◉</span><small>Assistant</small></a><a class="nav-link " href="music.html"><span>♫</span><small>Music</small></a><a class="nav-link " href="library.html"><span>▤</span><small>Library</small></a><a class="nav-link " href="security.html"><span>⬡</span><small>Security</small></a><a class="nav-link " href="gifts.html"><span>♧</span><a class="nav-link " href="settings.html"><span>⚙</span><small>Settings</small></a></nav><div class="sidebar-bottom"><span class="online-dot"></span><small>ONLINE</small></div></aside><main class="dashboard"><header class="topbar glass"><a class="top-brand" href="index.html"><span class="tiny-orbit">✧</span><span>AURA <b>NOVA</b></span></a><div class="top-actions"><label class="search-box"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search games, pages..." aria-label="Search AURA NOVA"></label><button class="icon-button" id="notificationButton" aria-label="Notifications">♧<i class="notification-dot"></i></button><a class="icon-button" href="profile.html" aria-label="Profile">◎</a></div></header><section class="page-content glass"><span class="eyebrow">YOUR HOLOGRAPHIC COMPANION</span><h1 class="page-title">Meet AURA NOVA</h1><p class="page-subtitle">Talk, explore and control your entertainment space.</p><div class="page-grid"><div class="content-card" style="text-align:center"><div class="avatar-fallback" style="display:flex;width:100%;height:230px;max-height:none"><span>Ａ</span><small>AURA NOVA</small></div><h3>AURA is online</h3><p>Voice output uses your browser's speech engine. Voice selection depends on the voices installed on your device.</p><button class="primary-button" onclick="say('Hello! I am AURA NOVA. It is lovely to have you here.')">Speak greeting</button></div><div class="content-card"><h3>Quick interaction</h3><p>This starter website includes local interface responses. A real AI conversation needs a secure server connection; never place a private API key in public website JavaScript.</p><a class="primary-button" href="games.html">Explore games</a></div></div></section><footer class="footer-line"><span>© 2026 AURA NOVA</span><span>BUILT FOR CURIOSITY <i>✦</i></span></footer></main></div><div class="toast" id="toast" role="status"></div></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#050b1a">
+
+    <title>AURA Assistant | AURA NOVA</title>
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+
+    <script defer src="script.js"></script>
+    <script defer src="games.js"></script>
+</head>
+
+<body data-page="assistant">
+
+<div class="app-shell">
+
+    <aside class="sidebar glass">
+
+        <a class="brand-mark" href="index.html">
+            <span class="brand-orbit">✧</span>
+        </a>
+
+        <nav class="side-nav">
+
+            <a class="nav-link" href="index.html">
+                <span>⌂</span>
+                <small>Home</small>
+            </a>
+
+            <a class="nav-link" href="games.html">
+                <span>♧</span>
+                <small>Games</small>
+            </a>
+
+            <a class="nav-link active" href="assistant.html">
+                <span>◉</span>
+                <small>Assistant</small>
+            </a>
+
+            <a class="nav-link" href="settings.html">
+                <span>⚙</span>
+                <small>Settings</small>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span class="online-dot"></span>
+            <small>ONLINE</small>
+        </div>
+
+    </aside>
+
+    <main class="dashboard">
+
+        <header class="topbar glass">
+
+            <a class="top-brand" href="index.html">
+                <span class="tiny-orbit">✧</span>
+                <span>AURA <b>NOVA</b></span>
+            </a>
+
+            <div class="top-actions">
+
+                <label class="search-box">
+                    <span>⌕</span>
+                    <input
+                        id="globalSearch"
+                        type="search"
+                        placeholder="Search games, pages..."
+                        aria-label="Search AURA NOVA"
+                    >
+                </label>
+
+                <button
+                    class="icon-button"
+                    id="notificationButton"
+                    aria-label="Notifications"
+                >
+                    ♧<i class="notification-dot"></i>
+                </button>
+
+                <a class="icon-button" href="profile.html" aria-label="Profile">
+                    ◎
+                </a>
+
+            </div>
+
+        </header>
+
+        <section class="page-content glass">
+
+            <span class="eyebrow">YOUR HOLOGRAPHIC COMPANION</span>
+
+            <h1 class="page-title">Meet AURA NOVA</h1>
+
+            <p class="page-subtitle">
+                Talk, explore and control your entertainment space.
+            </p>
+
+            <div class="page-grid">
+
+                <div class="content-card" style="text-align:center">
+
+                    <div
+                        class="avatar-fallback"
+                        style="display:flex;width:100%;height:230px;max-height:none"
+                    >
+                        <span>Ａ</span>
+                        <small>AURA NOVA</small>
+                    </div>
+
+                    <h3>AURA is online</h3>
+
+                    <p>
+                        Voice output uses your browser's speech engine.
+                        Voice selection depends on the voices installed
+                        on your device.
+                    </p>
+
+                    <button
+                        class="primary-button"
+                        onclick="say('Hello! I am AURA NOVA. It is lovely to have you here.')"
+                    >
+                        Speak greeting
+                    </button>
+
+                </div>
+
+                <div class="content-card">
+
+                    <h3>Quick interaction</h3>
+
+                    <p>
+                        This starter website includes local interface
+                        responses. A real AI conversation needs a secure
+                        server connection; never place a private API key
+                        in public website JavaScript.
+                    </p>
+
+                    <a class="primary-button" href="games.html">
+                        Explore games
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="footer-line">
+            <span>© 2026 AURA NOVA</span>
+            <span>BUILT FOR CURIOSITY <i>✦</i></span>
+        </footer>
+
+    </main>
+
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+</body>
+</html>
