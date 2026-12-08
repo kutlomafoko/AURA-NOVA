@@ -805,4 +805,60 @@ body.theme-cyan{--purple:#4bdfff;--blue:#1dafe0;--cyan:#6df6ff}body.theme-pink{-
     .sudoku-stat {
         padding: 7px 9px;
     }
+
+   
+/* SUDOKU SUCCESS POPUP */
+
+.sudoku-win-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(5, 3, 15, .72);
+    backdrop-filter: blur(8px);
+    animation: sudokuFadeIn .3s ease;
 }
+
+.sudoku-win-card {
+    width: min(340px, 100%);
+    padding: 28px 22px;
+    text-align: center;
+    border: 1px solid rgba(183, 124, 255, .55);
+    border-radius: 22px;
+    background: linear-gradient(145deg, #24133e, #0d1025);
+    box-shadow: 0 0 35px rgba(145, 80, 255, .25);
+}
+
+.sudoku-win-card h2 {
+    color: #d7b5ff;
+    font-size: 23px;
+}
+
+.sudoku-win-card p {
+    color: #c9bedc;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.win-sparkle {
+    color: #c79aff;
+    font-size: 35px;
+}
+
+.sudoku-win-card button {
+    margin-top: 15px;
+    padding: 11px 24px;
+    color: white;
+    border: 1px solid #a66aff;
+    border-radius: 30px;
+    background: rgba(150, 85, 255, .2);
+    cursor: pointer;
+}
+
+@keyframes sudokuFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
