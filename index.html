@@ -9,7 +9,12 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon.png" type="image/png">
   <link rel="stylesheet" href="style.css">
-  <script defer src="script.js"></script>
+
+<script type="module"
+src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js">
+</script>
+
+<script defer src="script.js"></script>
 </head>
 <body data-page="home">
 <div class="app-shell">
@@ -40,7 +45,17 @@
         <div class="avatar-stage">
           <div class="avatar-rings"></div>
           <div class="avatar-fallback" id="avatarFallback"><span>Ａ</span><small>AURA NOVA</small></div>
-          <img class="aura-avatar" src="aura.png" alt="AURA NOVA holographic character" onerror="this.style.display='none';document.getElementById('avatarFallback').style.display='flex'">
+          <model-viewer
+    class="aura-avatar"
+    src="aura.glb"
+    alt="AURA NOVA 3D Robot"
+    camera-controls
+    autoplay
+    shadow-intensity="1"
+    exposure="1.2"
+    disable-zoom
+    style="width:100%; height:100%; background:transparent;">
+</model-viewer>
           <div class="holo-platform"><i></i><i></i><i></i></div>
           <div class="avatar-speech">✦</div>
         </div>
