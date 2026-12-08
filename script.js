@@ -273,66 +273,6 @@ $$("[data-aura-message]").forEach(button => {
 });
 
 
-// GREETING BUTTON
-const greet = $("#greetButton");
-
-if (greet) {
-    greet.addEventListener("click", () => {
-        say("Hello there! I'm AURA NOVA. What would you like to explore?");
-    });
-}
-
-// CHAT SYSTEM
-const chatForm = $("#chatForm");
-
-if (chatForm) {
-    chatForm.addEventListener("submit", e => {
-        e.preventDefault();
-
-        const input = $("#chatInput");
-        const message = input.value.trim();
-
-        if (!message) return;
-
-        const row = document.createElement("div");
-
-        row.className = "message-row user-message";
-
-        row.innerHTML = `
-            <span class="message-icon">YOU</span>
-            <div class="message-bubble"></div>
-        `;
-
-        $(".message-bubble", row).textContent = message;
-
-        $("#chatMessages").append(row);
-
-        input.value = "";
-
-        const reply = document.createElement("div");
-
-        reply.className = "message-row";
-
-        reply.innerHTML = `
-            <span class="message-icon">✧</span>
-            <div class="message-bubble">
-                <b>AURA NOVA</b>
-                <p></p>
-            </div>
-        `;
-
-        $(".message-bubble p", reply).textContent =
-            "I'm your website companion. I can help you explore your games, assistant features and settings. For open-ended AI conversations, this demo needs a secure AI service connected by its owner.";
-
-        $("#chatMessages").append(reply);
-
-        reply.scrollIntoView({
-            behavior: "smooth",
-            block: "nearest"
-        });
-    });
-}
-
 // GLOBAL SEARCH
 const search = $("#globalSearch");
 
