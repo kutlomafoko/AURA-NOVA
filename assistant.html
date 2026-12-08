@@ -9,11 +9,10 @@
     <title>AURA Assistant | AURA NOVA</title>
 
     <link rel="manifest" href="manifest.json">
-    <link rel="icon" href="icon.png" type="image/png">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
 
     <script defer src="script.js"></script>
-    <script defer src="games.js"></script>
 </head>
 
 <body data-page="assistant">
@@ -21,53 +20,40 @@
 <div class="app-shell">
 
     <aside class="sidebar glass">
-
         <a class="brand-mark" href="index.html">
             <span class="brand-orbit">✧</span>
         </a>
 
         <nav class="side-nav">
-
             <a class="nav-link" href="index.html">
-                <span>⌂</span>
-                <small>Home</small>
+                <span>⌂</span><small>Home</small>
             </a>
-
             <a class="nav-link" href="games.html">
-                <span>♧</span>
-                <small>Games</small>
+                <span>♧</span><small>Games</small>
             </a>
-
             <a class="nav-link active" href="assistant.html">
-                <span>◉</span>
-                <small>Assistant</small>
+                <span>◉</span><small>Assistant</small>
             </a>
-
             <a class="nav-link" href="settings.html">
-                <span>⚙</span>
-                <small>Settings</small>
+                <span>⚙</span><small>Settings</small>
             </a>
-
         </nav>
 
         <div class="sidebar-bottom">
             <span class="online-dot"></span>
             <small>ONLINE</small>
         </div>
-
     </aside>
 
     <main class="dashboard">
 
         <header class="topbar glass">
-
             <a class="top-brand" href="index.html">
                 <span class="tiny-orbit">✧</span>
                 <span>AURA <b>NOVA</b></span>
             </a>
 
             <div class="top-actions">
-
                 <label class="search-box">
                     <span>⌕</span>
                     <input
@@ -89,66 +75,181 @@
                 <a class="icon-button" href="profile.html" aria-label="Profile">
                     ◎
                 </a>
-
             </div>
-
         </header>
 
-        <section class="page-content glass">
+        <section class="aura-assistant-page">
 
-            <span class="eyebrow">YOUR HOLOGRAPHIC COMPANION</span>
+            <div class="assistant-heading">
+                <div>
+                    <span class="eyebrow">YOUR PERSONAL DIGITAL COMPANION</span>
+                    <h1 class="page-title">Meet AURA</h1>
+                    <p class="page-subtitle">
+                        A new way to interact with your digital universe.
+                    </p>
+                </div>
 
-            <h1 class="page-title">Meet AURA NOVA</h1>
+                <span class="assistant-live">
+                    <i class="online-dot"></i> SYSTEM ONLINE
+                </span>
+            </div>
 
-            <p class="page-subtitle">
-                Talk, explore and control your entertainment space.
-            </p>
+            <div class="assistant-layout">
 
-            <div class="page-grid">
+                <!-- AURA HOLOGRAM -->
+                <section class="aura-display glass">
 
-                <div class="content-card" style="text-align:center">
-
-                    <div
-                        class="avatar-fallback"
-                        style="display:flex;width:100%;height:230px;max-height:none"
-                    >
-                        <span>Ａ</span>
-                        <small>AURA NOVA</small>
+                    <div class="display-topline">
+                        <span>HOLOGRAPHIC INTERFACE</span>
+                        <span>AN-01</span>
                     </div>
 
-                    <h3>AURA is online</h3>
+                    <div class="aura-portrait-stage" id="auraVisual">
 
-                    <p>
-                        Voice output uses your browser's speech engine.
-                        Voice selection depends on the voices installed
-                        on your device.
+                        <div class="portrait-orbit orbit-one"></div>
+                        <div class="portrait-orbit orbit-two"></div>
+                        <div class="portrait-orbit orbit-three"></div>
+
+                        <div class="portrait-glow"></div>
+
+                        <!-- Add your portrait image as aura-face.png -->
+                        <img
+                            src="aura-face.png"
+                            alt="AURA NOVA holographic portrait"
+                            class="aura-face"
+                            id="auraFace"
+                        >
+
+                        <!-- Displayed if the portrait image is missing -->
+                        <div class="aura-face-placeholder" id="auraPlaceholder">
+                            <div class="placeholder-head">
+                                <span class="placeholder-eye eye-left"></span>
+                                <span class="placeholder-eye eye-right"></span>
+                                <span class="placeholder-mouth"></span>
+                            </div>
+                            <span class="placeholder-label">AURA</span>
+                        </div>
+
+                        <div class="scan-line"></div>
+
+                        <div class="floating-data data-left">
+                            <span>VOICE</span>
+                            <b>ACTIVE</b>
+                        </div>
+
+                        <div class="floating-data data-right">
+                            <span>IDENTITY</span>
+                            <b>AURA NOVA</b>
+                        </div>
+
+                    </div>
+
+                    <div class="aura-identity">
+                        <span class="identity-status">
+                            <i class="online-dot"></i>
+                            <span id="auraStatus">READY TO CONNECT</span>
+                        </span>
+
+                        <h2>AURA NOVA</h2>
+                        <p>Your holographic AI companion</p>
+                    </div>
+
+                    <div class="voice-visualizer" id="voiceVisualizer"
+                         aria-label="Voice activity animation">
+                        <i></i><i></i><i></i><i></i><i></i>
+                        <i></i><i></i><i></i><i></i><i></i>
+                        <i></i><i></i><i></i><i></i><i></i>
+                    </div>
+
+                    <div class="aura-controls">
+                        <button class="aura-control" id="greetButton"
+                                type="button" aria-label="Talk to AURA">
+                            <span>✧</span>
+                            <small>GREET</small>
+                        </button>
+
+                        <button class="aura-control" id="voiceToggle"
+                                type="button" data-on="false"
+                                aria-label="Toggle AURA voice">
+                            <span>♫</span>
+                            <small>VOICE OFF</small>
+                        </button>
+
+                        <button class="aura-control" id="stopAura"
+                                type="button" aria-label="Stop speaking">
+                            <span>Ⅱ</span>
+                            <small>STOP</small>
+                        </button>
+                    </div>
+
+                    <div class="display-bottomline">
+                        <span>HOLOGRAM LINK ESTABLISHED</span>
+                        <span>● LIVE</span>
+                    </div>
+
+                </section>
+
+                <!-- CONVERSATION PANEL -->
+                <section class="aura-conversation glass">
+
+                    <div class="conversation-heading">
+                        <div class="conversation-avatar">✧</div>
+                        <div>
+                            <h2>Talk to AURA</h2>
+                            <p><i class="online-dot"></i> Available on this device</p>
+                        </div>
+                    </div>
+
+                    <div class="conversation-messages" id="chatMessages"
+                         aria-live="polite">
+
+                        <div class="message-row">
+                            <span class="message-icon">✧</span>
+                            <div class="message-bubble">
+                                <b>AURA NOVA</b>
+                                <p>
+                                    Hello! I'm AURA. It's lovely to have you
+                                    here. Press greet and let me introduce
+                                    myself.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="suggestion-label">QUICK COMMANDS</div>
+
+                    <div class="aura-suggestions">
+                        <button type="button" data-aura-message="Hello AURA!">
+                            Say hello
+                        </button>
+                        <button type="button" data-aura-message="Tell me about yourself.">
+                            About you
+                        </button>
+                        <button type="button" data-aura-message="Take me to the games.">
+                            Explore games
+                        </button>
+                    </div>
+
+                    <form class="aura-chat-form" id="chatForm">
+                        <input
+                            type="text"
+                            id="chatInput"
+                            placeholder="Write something to AURA..."
+                            autocomplete="off"
+                            aria-label="Message AURA"
+                        >
+                        <button type="submit" aria-label="Send message">
+                            ➤
+                        </button>
+                    </form>
+
+                    <p class="conversation-note">
+                        Local demo responses · Secure AI connection not yet
+                        connected
                     </p>
 
-                    <button
-                        class="primary-button"
-                        onclick="say('Hello! I am AURA NOVA. It is lovely to have you here.')"
-                    >
-                        Speak greeting
-                    </button>
-
-                </div>
-
-                <div class="content-card">
-
-                    <h3>Quick interaction</h3>
-
-                    <p>
-                        This starter website includes local interface
-                        responses. A real AI conversation needs a secure
-                        server connection; never place a private API key
-                        in public website JavaScript.
-                    </p>
-
-                    <a class="primary-button" href="games.html">
-                        Explore games
-                    </a>
-
-                </div>
+                </section>
 
             </div>
 
@@ -160,7 +261,6 @@
         </footer>
 
     </main>
-
 </div>
 
 <div class="toast" id="toast" role="status"></div>
