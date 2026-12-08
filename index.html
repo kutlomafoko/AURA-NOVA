@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050b1a">
+  <meta name="description" content="AURA NOVA futuristic holographic entertainment dashboard">
+  <title>AURA NOVA | Dashboard</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body data-page="home">
+<div class="app-shell">
+  <aside class="sidebar glass">
+    <a class="brand-mark" href="index.html" aria-label="AURA NOVA home"><span class="brand-orbit">✧</span></a>
+    <nav class="side-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="index.html" title="Home"><span>⌂</span><small>Home</small></a>
+      <a class="nav-link" href="games.html" title="Games"><span>♧</span><small>Games</small></a>
+      <a class="nav-link" href="assistant.html" title="Assistant"><span>◉</span><small>Assistant</small></a>
+      <a class="nav-link" href="music.html" title="Music Studio"><span>♫</span><small>Music</small></a>
+      <a class="nav-link" href="library.html" title="Library"><span>▤</span><small>Library</small></a>
+      <a class="nav-link" href="security.html" title="Security"><span>⬡</span><small>Security</small></a>
+      <a class="nav-link" href="gifts.html" title="Gifts"><span>♧</span><small>Gifts</small></a>
+      <a class="nav-link" href="settings.html" title="Settings"><span>⚙</span><small>Settings</small></a>
+    </nav>
+    <div class="sidebar-bottom"><span class="online-dot"></span><small>ONLINE</small></div>
+  </aside>
+
+  <main class="dashboard">
+    <header class="topbar glass">
+      <div class="top-brand"><span class="tiny-orbit">✧</span><span>AURA <b>NOVA</b></span></div>
+      <div class="top-actions">
+        <label class="search-box"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search games, pages..." aria-label="Search AURA NOVA"></label>
+        <button class="icon-button" id="notificationButton" aria-label="Notifications" title="Notifications">♧<i class="notification-dot"></i></button>
+        <a class="icon-button" href="profile.html" aria-label="Profile" title="Profile">◎</a>
+      </div>
+    </header>
+
+    <section class="dashboard-grid">
+      <section class="avatar-panel glass">
+        <div class="panel-kicker"><span class="online-dot"></span> HOLOGRAM CONNECTED</div>
+        <div class="avatar-stage">
+          <div class="avatar-rings"></div>
+          <div class="avatar-fallback" id="avatarFallback"><span>Ａ</span><small>AURA NOVA</small></div>
+          <img class="aura-avatar" src="aura.png" alt="AURA NOVA holographic character" onerror="this.style.display='none';document.getElementById('avatarFallback').style.display='flex'">
+          <div class="holo-platform"><i></i><i></i><i></i></div>
+          <div class="avatar-speech">✦</div>
+        </div>
+        <div class="avatar-caption"><h1>AURA NOVA</h1><p>Your holographic companion</p><span class="status-pill">● SYSTEM ONLINE</span></div>
+        <div class="avatar-controls"><button class="round-control" id="voiceToggle">♫</button><button class="round-control" id="greetButton">✧</button><a class="round-control" href="assistant.html">◉</a></div>
+      </section>
+
+      <section class="chat-panel glass">
+        <div class="panel-heading"><div class="mini-avatar">A</div><div><h2>AURA Assistant</h2><p><span class="online-dot"></span> Ready to interact</p></div><span class="heading-more">•••</span></div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="message-row"><span class="message-icon">✧</span><div class="message-bubble"><b>Welcome back!</b><p>I'm AURA NOVA. Your entertainment universe is ready. What shall we explore today?</p></div></div>
+          <div class="quick-actions"><a href="games.html">♧ <span>Play games</span></a><a href="assistant.html">◉ <span>Talk to AURA</span></a><a href="music.html">♫ <span>Music</span></a><a href="library.html">▤ <span>Library</span></a></div>
+        </div>
+        <form class="chat-input" id="chatForm"><button type="button" class="plus-button" aria-label="More options">＋</button><input id="chatInput" placeholder="Type a message to AURA..." autocomplete="off"><button class="send-button" type="submit" aria-label="Send message">➤</button></form>
+      </section>
+
+      <section class="shortcuts-panel glass">
+        <div class="section-title"><div><span class="eyebrow">DISCOVER</span><h2>Quick access</h2></div><a href="games.html" class="text-link">Explore all ↗</a></div>
+        <div class="shortcut-grid">
+          <a class="shortcut-card" href="games.html"><span class="shortcut-icon purple">♧</span><b>Game Centre</b><small>5 brain games</small></a>
+          <a class="shortcut-card" href="assistant.html"><span class="shortcut-icon blue">◉</span><b>AI Assistant</b><small>Meet AURA</small></a>
+          <a class="shortcut-card" href="security.html"><span class="shortcut-icon cyan">⬡</span><b>Privacy</b><small>Your controls</small></a>
+          <a class="shortcut-card" href="profile.html"><span class="shortcut-icon violet">♙</span><b>My Profile</b><small>Your space</small></a>
+          <a class="shortcut-card" href="settings.html"><span class="shortcut-icon blue">⚙</span><b>Settings</b><small>Personalise</small></a>
+          <a class="shortcut-card" href="library.html"><span class="shortcut-icon cyan">▤</span><b>My Library</b><small>Saved items</small></a>
+        </div>
+      </section>
+
+      <section class="insights-panel glass">
+        <div class="insight-left">
+          <div class="section-title"><div><span class="eyebrow">YOUR SPACE</span><h2>Explore AURA NOVA</h2></div><span class="live-tag">LIVE</span></div>
+          <div class="accordion-list">
+            <details open><summary><span class="question-icon">?</span><span><b>What can AURA do?</b><small>Explore your entertainment dashboard</small></span><i>⌄</i></summary><p>Play logic games, chat with AURA, explore your library and personalise your experience.</p></details>
+            <details><summary><span class="question-icon">?</span><span><b>How do I play?</b><small>Open Game Centre to choose a puzzle</small></span><i>⌄</i></summary><p>Choose Sudoku, Bottle Fill, Mahjong, Sliding Blocks or Nonograms. Each game has its own instructions.</p></details>
+            <details><summary><span class="question-icon">?</span><span><b>Can I customise the dashboard?</b><small>Change your theme and sound settings</small></span><i>⌄</i></summary><p>Open Settings to switch colour themes, control sound and adjust the interface.</p></details>
+            <details><summary><span class="question-icon">?</span><span><b>Can I install AURA?</b><small>Add the website to your home screen</small></span><i>⌄</i></summary><p>On a supported browser, use the browser menu and choose Add to Home screen or Install app.</p></details>
+          </div>
+        </div>
+        <div class="insight-art"><div class="question-holo">?</div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="art-chip chip-a">♧ GAMES</span><span class="art-chip chip-b">◉ AURA</span><span class="art-chip chip-c">▤ LIBRARY</span><div class="art-caption">YOUR UNIVERSE<br><b>AWAITS</b></div></div>
+      </section>
+    </section>
+    <footer class="footer-line"><span>© 2026 AURA NOVA</span><span>BUILT FOR CURIOSITY <i>✦</i></span></footer>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>
