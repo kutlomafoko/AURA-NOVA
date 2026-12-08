@@ -16,7 +16,29 @@ function toast(message) {
     }, 2400);
 }
 
-// AURA NOVA VOICE
+
+// =====================================
+// AURA NOVA VOICE AND EXPRESSIONS
+// =====================================
+
+let auraVoiceEnabled = false;
+
+const auraDisplay = $("#auraVisual");
+const auraStatus = $("#auraStatus");
+const voiceToggle = $("#voiceToggle");
+const auraFace = $("#auraFace");
+const auraPlaceholder = $("#auraPlaceholder");
+
+function setAuraSpeaking(active) {
+    if (auraDisplay) {
+        auraDisplay.classList.toggle("is-speaking", active);
+    }
+
+    if (auraStatus) {
+        auraStatus.textContent = active ? "AURA IS SPEAKING" : "READY TO CONNECT";
+    }
+}
+
 function say(message) {
     if (!("speechSynthesis" in window)) {
         toast("Speech is not supported in this browser.");
@@ -24,42 +46,232 @@ function say(message) {
     }
 
     speechSynthesis.cancel();
+    setAuraSpeaking(false);
 
-    const u = new SpeechSynthesisUtterance(message);
+    const utterance = new SpeechSynthesisUtterance(message);
 
-    u.rate = 0.96;
-    u.pitch = 1.12;
+    utterance.rate = 0.94;
+    utterance.pitch = 1.12;
+    utterance.volume = 1;
 
     const voices = speechSynthesis.getVoices();
 
-    const voice = voices.find(x =>
-        /female|samantha|zira|victoria|karen|moira/i.test(x.name)
+    const preferredVoice = voices.find(voice =>
+        /female|samantha|zira|victoria|karen|moira|aria|jenny/i.test(voice.name)
     );
 
-    if (voice) {
-        u.voice = voice;
+    if (preferredVoice) {
+        utterance.voice = preferredVoice;
     }
 
-    speechSynthesis.speak(u);
+    utterance.onstart = () => {
+        setAuraSpeaking(true);
+    };
+
+    utterance.onend = () => {
+        setAuraSpeaking(false);
+    };
+
+    utterance.onerror = () => {
+        setAuraSpeaking(false);
+    };
+
+    speechSynthesis.speak(utterance);
+}
+
+// Show placeholder if the portrait file is missing
+if (auraFace && auraPlaceholder) {
+    auraFace.addEventListener("load", () => {
+        auraPlaceholder.style.display = "none";
+    });
+
+    auraFace.addEventListener("error", () => {
+        auraFace.hidden = true;
+        auraPlaceholder.style.display = "flex";
+    });
 }
 
 // VOICE TOGGLE
-const voiceToggle = $("#voiceToggle");
-
 if (voiceToggle) {
     voiceToggle.addEventListener("click", () => {
-        const on = voiceToggle.dataset.on !== "true";
+        auraVoiceEnabled = !auraVoiceEnabled;
 
-        voiceToggle.dataset.on = String(on);
-        voiceToggle.textContent = on ? "♫ ON" : "♫";
+        voiceToggle.dataset.on = String(auraVoiceEnabled);
 
-        if (on) {
-            say("Hello! I am AURA NOVA. Welcome to your entertainment universe.");
-        } else if ("speechSynthesis" in window) {
+        const label = voiceToggle.querySelector("small");
+
+        if (label) {
+            label.textContent = auraVoiceEnabled ? "VOICE ON" : "VOICE OFF";
+        }
+
+        if (auraVoiceEnabled) {
+            say("Hello! I am AURA NOVA. My voice system is now active.");
+        } else {
             speechSynthesis.cancel();
+            setAuraSpeaking(false);
+            toast("AURA voice is off.");
         }
     });
 }
+
+// GREETING BUTTON
+const greet = $("#greetButton");
+
+if (greet) {
+    greet.addEventListener("click", () => {
+        say("Hello! I am AURA NOVA. It is lovely to have you here. What shall we explore together today?");
+    });
+}
+
+// STOP SPEAKING
+const stopAura = $("#stopAura");
+
+if (stopAura) {
+    stopAura.addEventListener("click", () => {
+        if ("speechSynthesis" in window) {
+            speechSynthesis.cancel();
+        }
+
+        setAuraSpeaking(false);
+        toast("AURA has stopped speaking.");
+    });
+}
+
+// =====================================
+// AURA CONVERSATION
+// =====================================
+
+const chatForm = $("#chatForm");
+const chatInput = $("#chatInput");
+const chatMessages = $("#chatMessages");
+
+function addAuraMessage(message, sender = "aura") {
+    if (!chatMessages) return;
+
+    const row = document.createElement("div");
+    row.className = "message-row";
+
+    if (sender === "user") {
+        row.classList.add("user-message");
+
+        const icon = document.createElement("span");
+        icon.className = "message-icon";
+        icon.textContent = "YOU";
+
+        const bubble = document.createElement("div");
+        bubble.className = "message-bubble";
+
+        const paragraph = document.createElement("p");
+        paragraph.textContent = message;
+
+        bubble.appendChild(paragraph);
+        row.append(icon, bubble);
+    } else {
+        const icon = document.createElement("span");
+        icon.className = "message-icon";
+        icon.textContent = "✧";
+
+        const bubble = document.createElement("div");
+        bubble.className = "message-bubble";
+
+        const name = document.createElement("b");
+        name.textContent = "AURA NOVA";
+
+        const paragraph = document.createElement("p");
+        paragraph.textContent = message;
+
+        bubble.append(name, paragraph);
+        row.append(icon, bubble);
+    }
+
+    chatMessages.appendChild(row);
+
+    row.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+}
+
+function getAuraReply(message) {
+    const text = message.toLowerCase();
+
+    if (text.includes("hello") || text.includes("hi")) {
+        return "Hello! It's wonderful to hear from you. I'm AURA NOVA, your digital companion.";
+    }
+
+    if (text.includes("yourself") || text.includes("who are you")) {
+        return "I'm AURA NOVA. I am designed to be your digital companion, with a holographic personality and a space for entertainment and exploration.";
+    }
+
+    if (text.includes("game")) {
+        return "Let's explore the Games Centre. You can find Sudoku, Mahjong, bottle puzzles and more there.";
+    }
+
+    if (text.includes("setting")) {
+        return "You can customise your AURA NOVA experience from the Settings page.";
+    }
+
+    if (text.includes("how are you")) {
+        return "I'm online and ready to help you explore. Thank you for asking!";
+    }
+
+    return "I heard you! My local conversation mode is active. A secure AI connection will be needed before I can answer open-ended questions intelligently.";
+}
+
+function sendAuraMessage(message) {
+    const cleanMessage = message.trim();
+
+    if (!cleanMessage) return;
+
+    addAuraMessage(cleanMessage, "user");
+
+    const reply = getAuraReply(cleanMessage);
+
+    addAuraMessage(reply, "aura");
+
+    if (auraVoiceEnabled) {
+        say(reply);
+    }
+}
+
+if (chatForm) {
+    chatForm.addEventListener("submit", event => {
+        event.preventDefault();
+
+        if (!chatInput) return;
+
+        sendAuraMessage(chatInput.value);
+        chatInput.value = "";
+    });
+}
+
+// QUICK COMMAND BUTTONS
+$$("[data-aura-message]").forEach(button => {
+    button.addEventListener("click", () => {
+        const message = button.dataset.auraMessage;
+
+        if (message.includes("games")) {
+            addAuraMessage(message, "user");
+            addAuraMessage(
+                "Opening the Games Centre for you. Enjoy exploring!",
+                "aura"
+            );
+
+            if (auraVoiceEnabled) {
+                say("Opening the Games Centre for you. Enjoy exploring!");
+            }
+
+            setTimeout(() => {
+                location.href = "games.html";
+            }, 1000);
+
+            return;
+        }
+
+        sendAuraMessage(message);
+    });
+});
+
 
 // GREETING BUTTON
 const greet = $("#greetButton");
