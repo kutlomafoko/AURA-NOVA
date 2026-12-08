@@ -8,3 +8,672 @@ body.theme-cyan{--purple:#4bdfff;--blue:#1dafe0;--cyan:#6df6ff}body.theme-pink{-
 @media(max-width:1150px){.dashboard-grid{grid-template-columns:minmax(230px,.8fr) minmax(280px,1fr);grid-template-rows:auto auto auto}.avatar-panel{grid-row:1/3;min-height:640px}.shortcuts-panel{grid-column:2}.insights-panel{grid-column:1/3}.chat-panel{min-height:340px}.shortcut-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:760px){.app-shell{padding:8px;grid-template-columns:1fr;gap:8px}.sidebar{position:fixed;z-index:30;left:8px;right:8px;bottom:8px;top:auto;height:65px;min-height:0;padding:5px 8px;border-radius:18px;flex-direction:row}.brand-mark,.sidebar-bottom{display:none}.side-nav{margin:0;flex-direction:row;justify-content:space-around;gap:2px}.nav-link{min-height:50px;flex:1}.nav-link span{font-size:21px}.nav-link small{font-size:8px}.dashboard{padding-bottom:72px}.topbar{height:58px;padding:0 12px;border-radius:15px}.top-brand{font-size:11px;letter-spacing:1px}.top-actions{gap:6px}.search-box{width:min(46vw,230px);height:36px;padding:0 9px}.search-box span{font-size:21px}.search-box input{font-size:12px}.icon-button{width:30px;font-size:20px}.dashboard-grid{display:flex;flex-direction:column}.avatar-panel{min-height:520px;order:1}.avatar-stage{min-height:350px}.aura-avatar{max-height:380px}.chat-panel{order:2;min-height:320px}.shortcuts-panel{order:3}.insights-panel{order:4;display:flex;flex-direction:column}.insight-art{min-height:240px}.shortcut-card{min-height:112px}.page-content{padding:16px}.page-grid{grid-template-columns:1fr}.footer-line{font-size:8px}.quick-actions{margin-left:0}.chat-panel{padding:14px}}
 @media(max-width:390px){.shortcut-grid{grid-template-columns:repeat(2,1fr)}.top-brand{display:none}.topbar{justify-content:flex-end}.block-puzzle{grid-template-columns:repeat(4,52px);grid-template-rows:repeat(4,52px)}}
+
+
+/* =====================================
+   AURA HOLOGRAPHIC ASSISTANT
+===================================== */
+
+.aura-assistant-page {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.assistant-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 8px 3px;
+}
+
+.assistant-heading .page-title {
+    margin-top: 9px;
+}
+
+.assistant-heading .page-subtitle {
+    margin-bottom: 0;
+}
+
+.assistant-live {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 14px;
+    border: 1px solid rgba(98,220,255,.28);
+    border-radius: 30px;
+    color: var(--cyan);
+    background: rgba(25,116,160,.09);
+    font: 10px Orbitron;
+    letter-spacing: 1px;
+}
+
+.assistant-layout {
+    display: grid;
+    grid-template-columns: minmax(0,1.1fr) minmax(300px,.9fr);
+    gap: 16px;
+    align-items: stretch;
+}
+
+.aura-display,
+.aura-conversation {
+    border-radius: 23px;
+    min-width: 0;
+}
+
+.aura-display {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    min-height: 650px;
+    background:
+        radial-gradient(ellipse at 50% 45%,
+        rgba(31,153,210,.15), transparent 57%),
+        linear-gradient(145deg,rgba(8,31,57,.95),rgba(3,10,25,.96));
+}
+
+.display-topline,
+.display-bottomline {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #739ab9;
+    font: 9px Orbitron;
+    letter-spacing: 1.5px;
+}
+
+.display-topline {
+    padding-bottom: 13px;
+    border-bottom: 1px solid rgba(98,220,255,.15);
+}
+
+.display-bottomline {
+    padding-top: 13px;
+    border-top: 1px solid rgba(98,220,255,.15);
+}
+
+.display-bottomline span:last-child {
+    color: var(--cyan);
+}
+
+.aura-portrait-stage {
+    flex: 1;
+    min-height: 390px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    isolation: isolate;
+    margin: 8px 0;
+    background:
+        radial-gradient(ellipse at 50% 53%,
+        rgba(46,185,231,.16), transparent 55%);
+}
+
+.aura-portrait-stage:before {
+    content: "";
+    position: absolute;
+    width: min(75%,340px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid rgba(87,220,255,.22);
+    box-shadow:
+        0 0 35px rgba(42,186,255,.12),
+        inset 0 0 35px rgba(42,186,255,.09);
+    animation: auraOrbit 22s linear infinite;
+}
+
+.aura-portrait-stage:after {
+    content: "";
+    position: absolute;
+    width: min(61%,275px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px dashed rgba(145,125,255,.32);
+    animation: auraOrbitReverse 28s linear infinite;
+}
+
+.portrait-glow {
+    position: absolute;
+    width: 58%;
+    height: 65%;
+    border-radius: 50%;
+    background: rgba(31,190,255,.17);
+    filter: blur(65px);
+    z-index: 0;
+    animation: auraGlow 4s ease-in-out infinite;
+}
+
+.aura-face {
+    display: block;
+    position: relative;
+    z-index: 2;
+    width: min(76%,390px);
+    height: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    object-position: center;
+    filter:
+        drop-shadow(0 0 12px rgba(69,210,255,.38))
+        drop-shadow(0 0 35px rgba(62,115,255,.2));
+    animation: auraFloat 5s ease-in-out infinite;
+}
+
+.aura-face[hidden] {
+    display: none;
+}
+
+/* Placeholder until the portrait image is added */
+.aura-face-placeholder {
+    position: relative;
+    z-index: 2;
+    width: 205px;
+    height: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    animation: auraFloat 5s ease-in-out infinite;
+}
+
+.placeholder-head {
+    width: 160px;
+    height: 190px;
+    position: relative;
+    border: 2px solid rgba(99,226,255,.75);
+    border-radius: 48% 48% 43% 43%;
+    background:
+        radial-gradient(ellipse at 50% 30%,
+        rgba(125,226,255,.3),
+        rgba(67,92,177,.24) 48%,
+        rgba(5,22,48,.8));
+    box-shadow:
+        0 0 20px rgba(61,206,255,.45),
+        inset 0 0 30px rgba(70,196,255,.2);
+}
+
+.placeholder-head:before,
+.placeholder-head:after {
+    content: "";
+    position: absolute;
+    top: 75px;
+    width: 28px;
+    height: 5px;
+    border-radius: 50%;
+    background: #9cf3ff;
+    box-shadow: 0 0 12px #49dfff;
+}
+
+.placeholder-head:before {
+    left: 31px;
+}
+
+.placeholder-head:after {
+    right: 31px;
+}
+
+.placeholder-eye {
+    display: none;
+}
+
+.placeholder-mouth {
+    position: absolute;
+    width: 27px;
+    height: 8px;
+    left: 50%;
+    bottom: 35px;
+    transform: translateX(-50%);
+    border-bottom: 2px solid #a7efff;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(72,211,255,.35);
+}
+
+.placeholder-label {
+    color: var(--cyan);
+    font: 11px Orbitron;
+    letter-spacing: 5px;
+    text-shadow: 0 0 12px var(--cyan);
+}
+
+.scan-line {
+    position: absolute;
+    z-index: 3;
+    left: 8%;
+    right: 8%;
+    height: 2px;
+    top: 15%;
+    pointer-events: none;
+    background: linear-gradient(90deg,transparent,#7ceeff,transparent);
+    box-shadow: 0 0 15px #48dfff;
+    opacity: .55;
+    animation: auraScan 5s linear infinite;
+}
+
+.portrait-orbit {
+    position: absolute;
+    z-index: 1;
+    border: 1px solid rgba(91,220,255,.4);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.orbit-one {
+    width: 78%;
+    height: 24%;
+    bottom: 7%;
+    transform: perspective(130px) rotateX(60deg);
+    box-shadow: 0 0 18px rgba(55,202,255,.25);
+}
+
+.orbit-two {
+    width: 62%;
+    height: 18%;
+    bottom: 9%;
+    transform: perspective(130px) rotateX(60deg);
+    opacity: .45;
+}
+
+.orbit-three {
+    width: 46%;
+    height: 13%;
+    bottom: 11%;
+    transform: perspective(130px) rotateX(60deg);
+    opacity: .3;
+}
+
+.floating-data {
+    position: absolute;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 9px 11px;
+    border: 1px solid rgba(91,214,255,.28);
+    border-radius: 9px;
+    background: rgba(4,25,49,.72);
+    backdrop-filter: blur(10px);
+    font: 8px Orbitron;
+    letter-spacing: 1px;
+}
+
+.floating-data span {
+    color: #789db9;
+}
+
+.floating-data b {
+    color: var(--cyan);
+    font-size: 9px;
+}
+
+.data-left {
+    left: 2%;
+    top: 22%;
+}
+
+.data-right {
+    right: 2%;
+    top: 35%;
+}
+
+.aura-identity {
+    text-align: center;
+    padding: 5px 0;
+}
+
+.identity-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #8bdff1;
+    font: 9px Orbitron;
+    letter-spacing: 1.2px;
+}
+
+.aura-identity h2 {
+    margin: 10px 0 4px;
+    color: #e5faff;
+    font: 600 19px Orbitron;
+    letter-spacing: 4px;
+    text-shadow: 0 0 15px rgba(80,211,255,.45);
+}
+
+.aura-identity p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.voice-visualizer {
+    height: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    margin: 12px 0;
+}
+
+.voice-visualizer i {
+    display: block;
+    width: 4px;
+    height: 7px;
+    border-radius: 8px;
+    background: var(--cyan);
+    box-shadow: 0 0 9px rgba(73,218,255,.6);
+    opacity: .55;
+}
+
+.aura-display.is-speaking .voice-visualizer i {
+    opacity: 1;
+    animation: voiceBars .65s ease-in-out infinite alternate;
+}
+
+.aura-display.is-speaking .voice-visualizer i:nth-child(3n) {
+    animation-delay: -.4s;
+}
+
+.aura-display.is-speaking .voice-visualizer i:nth-child(3n + 1) {
+    animation-delay: -.2s;
+}
+
+.aura-display.is-speaking .aura-face,
+.aura-display.is-speaking .aura-face-placeholder {
+    animation: auraSpeakingFloat 1.2s ease-in-out infinite;
+}
+
+.aura-display.is-speaking .aura-identity h2 {
+    text-shadow: 0 0 18px #54e5ff, 0 0 35px #258cff;
+}
+
+.aura-controls {
+    display: flex;
+    justify-content: center;
+    gap: 13px;
+    margin: 4px 0 17px;
+}
+
+.aura-control {
+    width: 76px;
+    min-height: 67px;
+    border: 1px solid rgba(98,220,255,.3);
+    border-radius: 13px;
+    background: linear-gradient(145deg,rgba(25,112,157,.25),rgba(10,25,51,.75));
+    color: var(--cyan);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.aura-control span {
+    font-size: 22px;
+}
+
+.aura-control small {
+    font: 8px Orbitron;
+    letter-spacing: 1px;
+}
+
+.aura-control:hover,
+.aura-control[data-on="true"] {
+    border-color: var(--cyan);
+    background: rgba(34,147,190,.24);
+    box-shadow: 0 0 18px rgba(53,208,255,.2);
+}
+
+/* Conversation panel */
+
+.aura-conversation {
+    padding: 19px;
+    display: flex;
+    flex-direction: column;
+    min-height: 650px;
+    background:
+        radial-gradient(ellipse at 100% 0%,
+        rgba(36,132,192,.12), transparent 48%),
+        linear-gradient(145deg,rgba(10,25,49,.9),rgba(4,12,27,.9));
+}
+
+.conversation-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid rgba(98,220,255,.15);
+}
+
+.conversation-avatar {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--cyan);
+    border-radius: 50%;
+    color: var(--cyan);
+    font-size: 24px;
+    background: rgba(32,130,177,.16);
+    box-shadow: 0 0 17px rgba(61,206,255,.2);
+}
+
+.conversation-heading h2 {
+    margin: 0 0 4px;
+    font: 13px Orbitron;
+}
+
+.conversation-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.conversation-heading .online-dot {
+    width: 6px;
+    height: 6px;
+    margin-right: 4px;
+}
+
+.conversation-messages {
+    flex: 1;
+    min-height: 230px;
+    max-height: 390px;
+    overflow-y: auto;
+    padding: 20px 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.conversation-messages .message-row {
+    max-width: 100%;
+}
+
+.conversation-messages .message-bubble {
+    min-width: 0;
+}
+
+.conversation-messages .user-message {
+    justify-content: flex-end;
+}
+
+.conversation-messages .user-message .message-bubble {
+    border-radius: 14px 14px 3px 14px;
+    background: rgba(24,103,151,.24);
+}
+
+.suggestion-label {
+    color: #7898b7;
+    font: 9px Orbitron;
+    letter-spacing: 1.5px;
+    margin: 8px 0;
+}
+
+.aura-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 17px;
+}
+
+.aura-suggestions button {
+    border: 1px solid rgba(98,220,255,.22);
+    border-radius: 20px;
+    padding: 8px 11px;
+    color: #aeeeff;
+    background: rgba(22,89,127,.18);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.aura-suggestions button:hover {
+    border-color: var(--cyan);
+    box-shadow: 0 0 12px rgba(66,207,255,.17);
+}
+
+.aura-chat-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 50px;
+    padding: 5px 7px 5px 13px;
+    border: 1px solid rgba(98,220,255,.4);
+    border-radius: 13px;
+    background: rgba(2,13,29,.7);
+    box-shadow: inset 0 0 14px rgba(46,167,222,.08);
+}
+
+.aura-chat-form input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    color: var(--text);
+    background: transparent;
+    font-size: 14px;
+}
+
+.aura-chat-form input::placeholder {
+    color: #7089a7;
+}
+
+.aura-chat-form button {
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 10px;
+    color: #041322;
+    background: var(--cyan);
+    box-shadow: 0 0 13px rgba(74,213,255,.35);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.conversation-note {
+    color: #657e9c;
+    text-align: center;
+    font-size: 10px;
+    margin: 12px 0 0;
+}
+
+/* Animation */
+
+@keyframes auraFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+@keyframes auraSpeakingFloat {
+    0%,100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-4px) scale(1.008); }
+}
+
+@keyframes auraOrbit {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes auraOrbitReverse {
+    to { transform: rotate(-360deg); }
+}
+
+@keyframes auraGlow {
+    0%,100% { opacity: .55; transform: scale(.95); }
+    50% { opacity: 1; transform: scale(1.08); }
+}
+
+@keyframes auraScan {
+    0% { top: 12%; opacity: 0; }
+    15% { opacity: .6; }
+    85% { opacity: .6; }
+    100% { top: 88%; opacity: 0; }
+}
+
+@keyframes voiceBars {
+    from { height: 5px; }
+    to { height: 27px; }
+}
+
+@media(max-width:1000px) {
+    .assistant-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .aura-display {
+        min-height: 610px;
+    }
+
+    .aura-conversation {
+        min-height: 500px;
+    }
+}
+
+@media(max-width:760px) {
+    .assistant-heading {
+        align-items: flex-start;
+    }
+
+    .assistant-live {
+        font-size: 8px;
+    }
+
+    .aura-display {
+        min-height: 560px;
+        padding: 14px;
+    }
+
+    .aura-portrait-stage {
+        min-height: 330px;
+    }
+
+    .aura-face {
+        max-height: 340px;
+        width: 82%;
+    }
+
+    .aura-face-placeholder {
+        transform: scale(.85);
+    }
+
+    .floating-data {
+        padding: 7px;
+        font-size: 7px;
+    }
+
+    .aura-conversation {
+        min-height: 470px;
+        padding: 14px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .aura-assistant-page *,
+    .aura-assistant-page *:before,
+    .aura-assistant-page *:after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
