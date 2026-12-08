@@ -1,24 +1,73 @@
-const CACHE_NAME = "aura-nova-v1";
+
+const CACHE_NAME = "aura-nova-v2";
+
 const CORE_FILES = [
-  "./", "./index.html", "./games.html", "./assistant.html",
-  "./music.html", "./library.html", "./settings.html",
-  "./profile.html", "./security.html", "./gifts.html",
-  "./style.css", "./script.js", "./games.js",
-  "./manifest.json", "./icon.svg"
+  "./",
+  "./index.html",
+  "./games.html",
+  "./assistant.html",
+  "./settings.html",
+  "./profile.html",
+  "./style.css",
+  "./script.js",
+  "./games.js",
+  "./manifest.json",
+  "./icon.svg"
 ];
+
+// Install the updated service worker
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_FILES)));
-  self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(CORE_FILES))
+      .then(() => self.skipWaiting())
+  );
 });
+
+// Remove old caches
 self.addEventListener("activate", event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))));
-  self.clients.claim();
+  event.waitUntil(
+    caches.keys()
+      .then(keys =>
+        Promise.all(
+          keys
+            .filter(key => key !== CACHE_NAME)
+            .map(key => caches.delete(key))
+        )
+      )
+      .then(() => self.clients.claim())
+  );
 });
+
+// Load cached files or fetch them from the network
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
-  event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
-    const copy = response.clone();
-    caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
-    return response;
-  }).catch(() => caches.match("./index.html"))));
+
+  const url = new URL(event.request.url);
+
+  // Only handle files from this website
+  if (url.origin !== self.location.origin) return;
+
+  event.respondWith(
+    caches.match(event.request).then(cached => {
+      if (cached) return cached;
+
+      return fetch(event.request)
+        .then(response => {
+          if (response.ok) {
+            const copy = response.clone();
+
+            caches.open(CACHE_NAME)
+              .then(cache => cache.put(event.request, copy));
+          }
+
+          return response;
+        })
+        .catch(() => {
+          if (event.request.mode === "navigate") {
+            return caches.match("./index.html");
+          }
+        });
+    })
+  );
 });
