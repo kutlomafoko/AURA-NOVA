@@ -111,16 +111,48 @@
 
                 <div class="game-board" id="gameBoard"></div>
 
-                <div class="game-controls" id="gameControls"
-                     style="display:flex;gap:9px;flex-wrap:wrap;margin-top:13px">
+                <div class="sudoku-tools" id="sudokuTools">
 
-                    <button class="primary-button" id="checkGame">Check</button>
+    <label>
+        LEVEL
+        <select id="sudokuLevel">
+            <option value="1">Level 1 — Beginner</option>
+            <option value="2" disabled>Level 2 — Easy</option>
+            <option value="3" disabled>Level 3 — Medium</option>
+            <option value="4" disabled>Level 4 — Hard</option>
+            <option value="5" disabled>Level 5 — Expert</option>
+        </select>
+    </label>
 
-                    <button class="game-button" id="resetGame">New / Reset</button>
+    <div class="sudoku-stat">
+        <small>TIME</small>
+        <b id="sudokuTimer">00:00</b>
+    </div>
 
-                    <span id="gameStatus" class="page-subtitle"
-                          style="margin:8px 0 0"></span>
-                </div>
+    <div class="sudoku-stat">
+        <small>MISTAKES</small>
+        <b id="sudokuMistakes">0</b>
+    </div>
+
+    <div class="sudoku-stat">
+        <small>HINTS LEFT</small>
+        <b id="sudokuHintsLeft">3</b>
+    </div>
+
+    <button class="game-button" id="sudokuHint">Hint ✦</button>
+    <button class="game-button" id="sudokuErase">Erase</button>
+
+</div>
+
+<div class="game-controls" id="gameControls">
+
+    <button class="primary-button" id="checkGame">Check</button>
+
+    <button class="game-button" id="resetGame">New Puzzle</button>
+
+    <span id="gameStatus" class="page-subtitle"></span>
+
+</div>
 
             </div>
         </section>
