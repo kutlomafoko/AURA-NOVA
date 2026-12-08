@@ -1,3 +1,139 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#050b1a"><title>Game Centre | AURA NOVA</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><script defer src="script.js"></script><script defer src="games.js"></script></head><body data-page="games"><div class="app-shell"><aside class="sidebar glass"><a class="brand-mark" href="index.html"><span class="brand-orbit">✧</span></a><nav class="side-nav"><a class="nav-link " href="index.html"><span>⌂</span><small>Home</small></a><a class="nav-link active" href="games.html"><span>♧</span><small>Games</small></a><a class="nav-link " href="assistant.html"><span>◉</span><small>Assistant</small></a><a class="nav-link " href="music.html"><span>♫</span><small>Music</small></a><a class="nav-link " href="library.html"><span>▤</span><small>Library</small></a><a class="nav-link " href="security.html"><span>⬡</span><small>Security</small></a><a class="nav-link " href="gifts.html"><span>♧</span><small>Gifts</small></a><a class="nav-link " href="settings.html"><span>⚙</span><small>Settings</small></a></nav><div class="sidebar-bottom"><span class="online-dot"></span><small>ONLINE</small></div></aside><main class="dashboard"><header class="topbar glass"><a class="top-brand" href="index.html"><span class="tiny-orbit">✧</span><span>AURA <b>NOVA</b></span></a><div class="top-actions"><label class="search-box"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search games, pages..." aria-label="Search AURA NOVA"></label><button class="icon-button" id="notificationButton" aria-label="Notifications">♧<i class="notification-dot"></i></button><a class="icon-button" href="profile.html" aria-label="Profile">◎</a></div></header><section class="page-content glass"><span class="eyebrow">THINK • EXPLORE • SOLVE</span><h1 class="page-title">Game Centre</h1><p class="page-subtitle">Five puzzle experiences. Choose a game and challenge your mind.</p>
-<div class="game-tabs" id="gameTabs"><button class="game-tab active" data-game="sudoku">Sudoku</button><button class="game-tab" data-game="bottle">Bottle Fill</button><button class="game-tab" data-game="mahjong">Mahjong</button><button class="game-tab" data-game="blocks">Sliding Blocks</button><button class="game-tab" data-game="nonogram">Nonograms</button></div>
-<div class="content-card"><div class="section-title"><div><span class="eyebrow">NOW PLAYING</span><h2 id="gameTitle">Sudoku</h2></div><span class="live-tag">PLAYABLE</span></div><p id="gameInstructions" class="page-subtitle">Fill each row, column and 3×3 box with numbers 1–9 without repeating.</p><div class="game-board" id="gameBoard"></div><div class="game-controls" id="gameControls" style="display:flex;gap:9px;flex-wrap:wrap;margin-top:13px"><button class="primary-button" id="checkGame">Check</button><button class="game-button" id="resetGame">New / Reset</button><span id="gameStatus" class="page-subtitle" style="margin:8px 0 0"></span></div></div></section><footer class="footer-line"><span>© 2026 AURA NOVA</span><span>BUILT FOR CURIOSITY <i>✦</i></span></footer></main></div><div class="toast" id="toast" role="status"></div></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#050b1a">
+
+    <title>Game Centre | AURA NOVA</title>
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+
+    <script defer src="script.js"></script>
+    <script defer src="games.js"></script>
+</head>
+
+<body data-page="games">
+
+<div class="app-shell">
+
+    <aside class="sidebar glass">
+        <a class="brand-mark" href="index.html">
+            <span class="brand-orbit">✧</span>
+        </a>
+
+        <nav class="side-nav">
+            <a class="nav-link" href="index.html">
+                <span>⌂</span><small>Home</small>
+            </a>
+
+            <a class="nav-link active" href="games.html">
+                <span>♧</span><small>Games</small>
+            </a>
+
+            <a class="nav-link" href="assistant.html">
+                <span>◉</span><small>Assistant</small>
+            </a>
+
+            <a class="nav-link" href="settings.html">
+                <span>⚙</span><small>Settings</small>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span class="online-dot"></span>
+            <small>ONLINE</small>
+        </div>
+    </aside>
+
+    <main class="dashboard">
+
+        <header class="topbar glass">
+            <a class="top-brand" href="index.html">
+                <span class="tiny-orbit">✧</span>
+                <span>AURA <b>NOVA</b></span>
+            </a>
+
+            <div class="top-actions">
+                <label class="search-box">
+                    <span>⌕</span>
+                    <input
+                        id="globalSearch"
+                        type="search"
+                        placeholder="Search games, pages..."
+                        aria-label="Search AURA NOVA"
+                    >
+                </label>
+
+                <button class="icon-button" id="notificationButton" aria-label="Notifications">
+                    ♧<i class="notification-dot"></i>
+                </button>
+
+                <a class="icon-button" href="profile.html" aria-label="Profile">◎</a>
+            </div>
+        </header>
+
+        <section class="page-content glass">
+
+            <span class="eyebrow">THINK • EXPLORE • SOLVE</span>
+
+            <h1 class="page-title">Game Centre</h1>
+
+            <p class="page-subtitle">
+                Five puzzle experiences. Choose a game and challenge your mind.
+            </p>
+
+            <div class="game-tabs" id="gameTabs">
+                <button class="game-tab active" data-game="sudoku">Sudoku</button>
+                <button class="game-tab" data-game="bottle">Bottle Fill</button>
+                <button class="game-tab" data-game="mahjong">Mahjong</button>
+                <button class="game-tab" data-game="blocks">Sliding Blocks</button>
+                <button class="game-tab" data-game="nonogram">Nonograms</button>
+            </div>
+
+            <div class="content-card">
+
+                <div class="section-title">
+                    <div>
+                        <span class="eyebrow">NOW PLAYING</span>
+                        <h2 id="gameTitle">Sudoku</h2>
+                    </div>
+
+                    <span class="live-tag">PLAYABLE</span>
+                </div>
+
+                <p id="gameInstructions" class="page-subtitle">
+                    Fill each row, column and 3×3 box with numbers 1–9 without repeating.
+                </p>
+
+                <div class="game-board" id="gameBoard"></div>
+
+                <div class="game-controls" id="gameControls"
+                     style="display:flex;gap:9px;flex-wrap:wrap;margin-top:13px">
+
+                    <button class="primary-button" id="checkGame">Check</button>
+
+                    <button class="game-button" id="resetGame">New / Reset</button>
+
+                    <span id="gameStatus" class="page-subtitle"
+                          style="margin:8px 0 0"></span>
+                </div>
+
+            </div>
+        </section>
+
+        <footer class="footer-line">
+            <span>© 2026 AURA NOVA</span>
+            <span>BUILT FOR CURIOSITY <i>✦</i></span>
+        </footer>
+
+    </main>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+</body>
+</html>
