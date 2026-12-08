@@ -319,6 +319,10 @@
         sudokuMistakes = 0;
         sudokuHints = 3;
 
+        sudokuSeconds = 0;
+stopSudokuTimer();
+updateSudokuTimer();
+
         sudokuCompleted = false;
         selectedSudokuCell = null;
 
@@ -356,9 +360,13 @@
             });
 
             cell.addEventListener("input", () => {
-                if (sudokuCompleted) return;
+    if (sudokuCompleted) return;
 
-                const index = Number(cell.dataset.i);
+    if (cell.value.trim() !== "") {
+        startSudokuTimer();
+    }
+
+    const index = Number(cell.dataset.i);
 
                 const value = cell.value
                     .replace(/[^1-9]/g, "")
@@ -393,7 +401,7 @@
             `Level ${sudokuLevel}: Fill the empty squares. Good luck!`
         );
 
-        startSudokuTimer();
+        
     }
 
 
