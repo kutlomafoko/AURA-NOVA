@@ -723,39 +723,52 @@ function renderMahjong() {
         }
     });
 
-    const shuffledDeck = shuffle(deck);
+    // Generate a secretly solvable arrangement.
+const remaining = positions.map((position, index) => ({
+    ...position,
+    id: index
+}));
 
-    // Three layers: 144 + 100 + 56 = 300.
-    const positions = [];
+const pairSymbols = shuffle(
+    symbols.flatMap(symbol => Array(5).fill(symbol))
+);
 
-    // Bottom layer: 12 x 12 = 144.
-    for (let y = 0; y < 12; y++) {
-        for (let x = 0; x < 12; x++) {
-            positions.push({ x, y, layer: 0 });
-        }
-    }
+mahjong = [];
 
-    // Middle layer: 10 x 10 = 100.
-    for (let y = 1; y <= 10; y++) {
-        for (let x = 1; x <= 10; x++) {
-            positions.push({ x, y, layer: 1 });
-        }
-    }
+function getAvailableTiles() {
+    return remaining.filter(tile =>
+        !remaining.some(other =>
+            other.layer > tile.layer &&
+            other.x === tile.x &&
+            other.y === tile.y
+        )
+    );
+}
 
-    // Top layer: 8 x 7 = 56.
-    for (let y = 2; y <= 8; y++) {
-        for (let x = 2; x <= 9; x++) {
-            positions.push({ x, y, layer: 2 });
-        }
-    }
+for (const symbol of pairSymbols) {
+    // Select the first available tile.
+    const availableFirst = getAvailableTiles();
+    const first = availableFirst[
+        Math.floor(Math.random() * availableFirst.length)
+    ];
 
-    mahjong = shuffle(positions).map((position, index) => ({
-        id: index,
-        value: shuffledDeck[index],
-        x: position.x,
-        y: position.y,
-        layer: position.layer
-    }));
+    remaining.splice(remaining.indexOf(first), 1);
+
+    // Select its matching tile from the newly available tiles.
+    const availableSecond = getAvailableTiles();
+    const second = availableSecond[
+        Math.floor(Math.random() * availableSecond.length)
+    ];
+
+    remaining.splice(remaining.indexOf(second), 1);
+
+    first.value = symbol;
+    second.value = symbol;
+
+    mahjong.push(first, second);
+}
+
+mahjong = shuffle(mahjong);
 
 
     function isFree(tile) {
@@ -866,6 +879,10 @@ top:${2 + tile.y * 7.1 - tile.layer * 0.7}%;
                         <button class="mj-control" data-mj-action="restart">
                             ↻ Restart
                         </button>
+
+                        <button class="mj-control" data-mj-action="shuffle">
+    ⤨ Shuffle
+</button>
                     </div>
                 </div>
 
@@ -948,9 +965,9 @@ top:${2 + tile.y * 7.1 - tile.layer * 0.7}%;
         if (actionButton) {
             const action = actionButton.dataset.mjAction;
 
-            if (action === "restart") {
-                renderMahjong();
-                return;
+            if (action === "restart" || action === "shuffle") {
+    renderMahjong();
+    return;
             }
 
             if (action === "sound") {
