@@ -965,54 +965,86 @@ body.theme-cyan{--purple:#4bdfff;--blue:#1dafe0;--cyan:#6df6ff}body.theme-pink{-
     font-size: 13px;
 }
 
+
+/* COMPACT LAYERED MAHJONG BOARD */
+
 .mahjong-scroll {
     width: 100%;
-    overflow: auto;
-    padding: 12px;
-    border: 1px solid rgba(148, 108, 230, .16);
-    border-radius: 16px;
-    background: radial-gradient(ellipse, rgba(77, 44, 130, .2), rgba(5, 7, 22, .8));
+    overflow: hidden;
+    padding: 8px 2px;
+    border-radius: 18px;
+    background: radial-gradient(ellipse, #29204d, #09091c);
 }
 
 .mahjong-stage {
     position: relative;
-    width: 550px;
-    height: 675px;
-    margin: 0 auto;
+    width: 100%;
+    max-width: 430px;
+    aspect-ratio: 0.8;
+    margin: auto;
+    overflow: visible;
 }
 
 .mahjong-tile {
     position: absolute;
-    width: 42px;
-    height: 52px;
+    width: 12%;
+    height: 13%;
     display: grid;
     place-items: center;
     padding: 0;
-    font-size: 23px;
-    border: 1px solid rgba(196, 157, 255, .55);
-    border-radius: 8px;
-    background: linear-gradient(145deg, #352052, #17132d);
-    box-shadow: 0 4px 0 #090817, 0 5px 10px rgba(0, 0, 0, .4);
-    transition: transform .18s, box-shadow .18s, opacity .2s;
+    font-size: clamp(15px, 4vw, 25px);
+    border: 1px solid rgba(194, 150, 255, .55);
+    border-radius: 10px;
+    background: linear-gradient(145deg, #49316e, #17132d);
+    box-shadow:
+        0 3px 0 #080617,
+        0 5px 9px rgba(0,0,0,.55);
+    transition: transform .2s, opacity .2s;
 }
 
 .mahjong-tile.mj-free {
-    color: white;
     cursor: pointer;
-    box-shadow: 0 4px 0 #090817, 0 0 12px rgba(174, 113, 255, .35);
+    color: white;
+    box-shadow:
+        0 3px 0 #080617,
+        0 0 12px rgba(174,113,255,.35);
 }
 
 .mahjong-tile.mj-free:hover {
-    transform: translateY(-5px);
-    border-color: #d6aaff;
-    box-shadow: 0 5px 0 #090817, 0 0 20px rgba(185, 119, 255, .75);
+    transform: translateY(-4px);
+    border-color: #e0baff;
 }
 
 .mahjong-tile.mj-blocked {
-    color: #82718e;
     filter: brightness(.55);
     cursor: not-allowed;
 }
+
+.mahjong-tile.mj-smash {
+    pointer-events: none;
+    animation: mahjongSmash .38s ease forwards;
+}
+
+@keyframes mahjongSmash {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+        filter: brightness(1);
+        box-shadow: 0 0 10px #b66aff;
+    }
+    45% {
+        transform: scale(1.3) rotate(8deg);
+        opacity: .9;
+        filter: brightness(2);
+        box-shadow: 0 0 30px #c17aff, 0 0 50px #7c36ff;
+    }
+    100% {
+        transform: scale(.1) rotate(-20deg);
+        opacity: 0;
+        filter: brightness(2);
+    }
+}
+
 
 .mahjong-instructions,
 .mahjong-legend {
