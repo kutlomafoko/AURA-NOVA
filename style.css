@@ -862,3 +862,250 @@ body.theme-cyan{--purple:#4bdfff;--blue:#1dafe0;--cyan:#6df6ff}body.theme-pink{-
     to { opacity: 1; }
 }
 
+ 
+/* ==================================
+   AURA NOVA - LIQUID GLASS MAHJONG
+================================== */
+
+.mahjong-shell {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid rgba(166, 111, 255, .25);
+    border-radius: 22px;
+    background: linear-gradient(145deg, rgba(35, 19, 65, .65), rgba(7, 10, 28, .92));
+    box-shadow: 0 0 30px rgba(133, 73, 255, .12);
+}
+
+.mahjong-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.mahjong-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px 14px;
+    border: 1px solid rgba(174, 130, 255, .2);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, .04);
+}
+
+.mahjong-stat small,
+.mahjong-tray-title {
+    color: #b8a4d8;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.mahjong-stat strong {
+    color: #d6b5ff;
+    font-size: 20px;
+}
+
+.mahjong-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.mj-control {
+    padding: 10px 13px;
+    color: #e9d9ff;
+    border: 1px solid rgba(179, 120, 255, .4);
+    border-radius: 12px;
+    background: rgba(130, 75, 210, .13);
+    cursor: pointer;
+}
+
+.mj-control:hover {
+    background: rgba(151, 91, 255, .3);
+    box-shadow: 0 0 15px rgba(159, 94, 255, .25);
+}
+
+.mahjong-tray-area {
+    margin-top: 22px;
+    padding: 14px;
+    border: 1px solid rgba(173, 125, 255, .3);
+    border-radius: 17px;
+    background: rgba(7, 8, 25, .65);
+}
+
+.mahjong-tray-title {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.mahjong-tray {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.mahjong-tray-slot {
+    display: grid;
+    place-items: center;
+    min-height: 55px;
+    color: #f0dfff;
+    font-size: 27px;
+    border: 1px dashed rgba(180, 132, 255, .45);
+    border-radius: 12px;
+    background: rgba(128, 83, 190, .1);
+}
+
+.mahjong-message {
+    min-height: 22px;
+    margin: 15px 0;
+    color: #d6baff;
+    text-align: center;
+    font-size: 13px;
+}
+
+.mahjong-scroll {
+    width: 100%;
+    overflow: auto;
+    padding: 12px;
+    border: 1px solid rgba(148, 108, 230, .16);
+    border-radius: 16px;
+    background: radial-gradient(ellipse, rgba(77, 44, 130, .2), rgba(5, 7, 22, .8));
+}
+
+.mahjong-stage {
+    position: relative;
+    width: 550px;
+    height: 675px;
+    margin: 0 auto;
+}
+
+.mahjong-tile {
+    position: absolute;
+    width: 42px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    font-size: 23px;
+    border: 1px solid rgba(196, 157, 255, .55);
+    border-radius: 8px;
+    background: linear-gradient(145deg, #352052, #17132d);
+    box-shadow: 0 4px 0 #090817, 0 5px 10px rgba(0, 0, 0, .4);
+    transition: transform .18s, box-shadow .18s, opacity .2s;
+}
+
+.mahjong-tile.mj-free {
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #090817, 0 0 12px rgba(174, 113, 255, .35);
+}
+
+.mahjong-tile.mj-free:hover {
+    transform: translateY(-5px);
+    border-color: #d6aaff;
+    box-shadow: 0 5px 0 #090817, 0 0 20px rgba(185, 119, 255, .75);
+}
+
+.mahjong-tile.mj-blocked {
+    color: #82718e;
+    filter: brightness(.55);
+    cursor: not-allowed;
+}
+
+.mahjong-instructions,
+.mahjong-legend {
+    color: #a99bbd;
+    font-size: 11px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.mahjong-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.mahjong-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(5, 3, 18, .78);
+    backdrop-filter: blur(10px);
+}
+
+.mahjong-popup-card {
+    width: min(330px, 100%);
+    padding: 28px;
+    color: white;
+    text-align: center;
+    border: 1px solid rgba(193, 139, 255, .65);
+    border-radius: 23px;
+    background: linear-gradient(145deg, #321950, #101329);
+    box-shadow: 0 0 35px rgba(160, 90, 255, .3);
+}
+
+.mahjong-popup-card h2 {
+    color: #e2c5ff;
+}
+
+.mahjong-popup-card p {
+    color: #c7b5dc;
+    font-size: 13px;
+}
+
+.mahjong-popup-card strong {
+    display: block;
+    margin: 16px 0;
+    color: #c99aff;
+}
+
+.mahjong-popup-card button {
+    padding: 11px 25px;
+    color: white;
+    border: 1px solid #bd8aff;
+    border-radius: 25px;
+    background: rgba(155, 90, 255, .25);
+    cursor: pointer;
+}
+
+.mj-popup-symbol {
+    color: #d8aaff;
+    font-size: 42px;
+    animation: mjGlow 1.8s infinite alternate;
+}
+
+@keyframes mjGlow {
+    from { text-shadow: 0 0 5px #a76aff; }
+    to { text-shadow: 0 0 25px #d6aaff; }
+}
+
+@media (max-width: 520px) {
+    .mahjong-shell {
+        padding: 10px;
+    }
+
+    .mahjong-header {
+        justify-content: center;
+    }
+
+    .mahjong-stat {
+        flex: 1;
+    }
+
+    .mahjong-actions {
+        width: 100%;
+    }
+
+    .mahjong-actions button {
+        flex: 1;
+    }
+}
+  
