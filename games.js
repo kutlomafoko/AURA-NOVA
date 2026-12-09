@@ -1410,7 +1410,6 @@ async function playAuraMusic() {
         musicPlay.textContent = "Ⅱ";
     } catch (error) {
         musicPlay.textContent = "▶";
-        status("Tap Play to start your music.");
     }
 }
 
