@@ -843,8 +843,8 @@ function renderMahjong() {
                     class="mahjong-tile ${free ? "mj-free" : "mj-blocked"}"
                     data-mj-tile="${tile.id}"
                     style="
-                        left:${tile.x * 44 + tile.layer * 4}px;
-                        top:${tile.y * 56 - tile.layer * 4}px;
+                        left:${2 + tile.x * 7.1 + tile.layer * 0.8}%;
+top:${2 + tile.y * 7.1 - tile.layer * 0.7}%;
                         z-index:${tile.layer + 1};
                     "
                     ${free ? "" : "disabled"}
@@ -993,12 +993,44 @@ function renderMahjong() {
             item => item.value === tile.value
         );
 
-        if (matchingIndex !== -1) {
-            tray.splice(matchingIndex, 1);
-            score += 20;
+       if (matchingIndex !== -1) {
+    const traySlot = board.querySelectorAll(".mahjong-tray-slot")[matchingIndex];
 
-            playMahjongSound("match");
-            updateMahjongStatus("Beautiful match! +20 points.");
+    tileButton.classList.add("mj-smash");
+
+    if (traySlot) {
+        traySlot.classList.add("mj-smash");
+    }
+
+    gameOver = true; // Temporarily prevent another selection.
+
+    playMahjongSound("match");
+    updateMahjongStatus("✨ MATCH! TILES SMASHED!");
+
+    setTimeout(() => {
+        tray.splice(matchingIndex, 1);
+        mahjong = mahjong.filter(item => item.id !== tileId);
+        score += 20;
+        gameOver = false;
+
+        if (mahjong.length === 0 && tray.length === 0) {
+            renderMahjongBoard();
+            finishMahjong();
+            return;
+        }
+
+        renderMahjongBoard();
+
+        if (tray.length >= 4) {
+            endMahjong();
+            return;
+        }
+
+        updateMahjongStatus("Beautiful match! +20 points.");
+    }, 380);
+
+    return;
+                } 
         } else {
             tray.push(tile);
             playMahjongSound("select");
