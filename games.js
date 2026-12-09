@@ -698,72 +698,339 @@ updateSudokuTimer();
     }
 
 
-    // ==========================================
-    // MAHJONG MATCHING GAME
-    // ==========================================
+    
+function renderMahjong() {
+    const symbols = [
+        "🌙", "🌸", "🐉", "⭐", "🍃",
+        "☯️", "🦋", "💎", "🌺", "🔥",
+        "🌈", "🪷", "🦚", "🍀", "🌻",
+        "🪐", "✨", "🐼", "🦊", "🐬",
+        "🍄", "🧿", "👑", "💜", "🪽",
+        "🎐", "🌼", "🪄", "🐢", "🦄"
+    ];
 
-    function renderMahjong() {
-        mahjong = shuffle([
-            "🌙", "🌸", "🐉", "⭐",
-            "🌙", "🍃", "🐉", "⭐",
-            "🍃", "🌸", "☯", "☯"
-        ]);
+    let tray = [];
+    let score = 0;
+    let soundOn = true;
+    let gameOver = false;
+
+    // Create 150 matching pairs = 300 tiles.
+    const deck = [];
+
+    symbols.forEach(symbol => {
+        for (let i = 0; i < 10; i++) {
+            deck.push(symbol);
+        }
+    });
+
+    const shuffledDeck = shuffle(deck);
+
+    // Three layers: 144 + 100 + 56 = 300.
+    const positions = [];
+
+    // Bottom layer: 12 x 12 = 144.
+    for (let y = 0; y < 12; y++) {
+        for (let x = 0; x < 12; x++) {
+            positions.push({ x, y, layer: 0 });
+        }
+    }
+
+    // Middle layer: 10 x 10 = 100.
+    for (let y = 1; y <= 10; y++) {
+        for (let x = 1; x <= 10; x++) {
+            positions.push({ x, y, layer: 1 });
+        }
+    }
+
+    // Top layer: 8 x 7 = 56.
+    for (let y = 2; y <= 8; y++) {
+        for (let x = 2; x <= 9; x++) {
+            positions.push({ x, y, layer: 2 });
+        }
+    }
+
+    mahjong = shuffle(positions).map((position, index) => ({
+        id: index,
+        value: shuffledDeck[index],
+        x: position.x,
+        y: position.y,
+        layer: position.layer
+    }));
+
+    function isFree(tile) {
+        // A tile cannot be selected if another tile covers it.
+        const covered = mahjong.some(other =>
+            other.layer > tile.layer &&
+            other.x === tile.x &&
+            other.y === tile.y
+        );
+
+        if (covered) return false;
+
+        // At least one horizontal side must be open.
+        const leftBlocked = mahjong.some(other =>
+            other.y === tile.y &&
+            other.x === tile.x - 1 &&
+            other.layer >= tile.layer
+        );
+
+        const rightBlocked = mahjong.some(other =>
+            other.y === tile.y &&
+            other.x === tile.x + 1 &&
+            other.layer >= tile.layer
+        );
+
+        return !leftBlocked || !rightBlocked;
+    }
+
+    function playMahjongSound(type) {
+        if (!soundOn) return;
+
+        try {
+            const AudioContextClass =
+                window.AudioContext || window.webkitAudioContext;
+
+            if (!AudioContextClass) return;
+
+            const audio = new AudioContextClass();
+            const oscillator = audio.createOscillator();
+            const volume = audio.createGain();
+
+            oscillator.connect(volume);
+            volume.connect(audio.destination);
+
+            oscillator.type = "sine";
+
+            if (type === "match") {
+                oscillator.frequency.setValueAtTime(660, audio.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(
+                    990, audio.currentTime + 0.15
+                );
+            } else {
+                oscillator.frequency.setValueAtTime(260, audio.currentTime);
+            }
+
+            volume.gain.setValueAtTime(0.08, audio.currentTime);
+            volume.gain.exponentialRampToValueAtTime(
+                0.001, audio.currentTime + 0.2
+            );
+
+            oscillator.start();
+            oscillator.stop(audio.currentTime + 0.2);
+
+            oscillator.onended = () => audio.close();
+        } catch (error) {
+            // Sound is optional; the game continues without it.
+        }
+    }
+
+    function updateMahjongStatus(message) {
+        const messageElement = board.querySelector("#mahjongMessage");
+
+        if (messageElement) {
+            messageElement.textContent = message;
+        }
+
+        status(message);
+    }
+
+    function renderMahjongBoard() {
+        const tileMarkup = mahjong.map(tile => {
+            const free = isFree(tile);
+
+            return `
+                <button
+                    class="mahjong-tile ${free ? "mj-free" : "mj-blocked"}"
+                    data-mj-tile="${tile.id}"
+                    style="
+                        left:${tile.x * 44 + tile.layer * 4}px;
+                        top:${tile.y * 56 - tile.layer * 4}px;
+                        z-index:${tile.layer + 1};
+                    "
+                    ${free ? "" : "disabled"}
+                    aria-label="${free ? "Available" : "Blocked"} tile ${tile.value}"
+                >${tile.value}</button>
+            `;
+        }).join("");
+
+        const trayMarkup = [0, 1, 2, 3].map(index => `
+            <div class="mahjong-tray-slot">
+                ${tray[index] ? tray[index].value : ""}
+            </div>
+        `).join("");
 
         board.innerHTML = `
-            <div class="tile-grid">
-                ${mahjong.map((value, index) => `
-                    <button
-                        class="mahjong-tile"
-                        data-tile="${index}"
-                    >${value}</button>
-                `).join("")}
-            </div>
+            <section class="mahjong-shell">
 
-            <p style="text-align:center;color:var(--muted)">
-                Match two identical tiles to clear the board.
-            </p>
+                <div class="mahjong-header">
+                    <div class="mahjong-stat">
+                        <small>SCORE</small>
+                        <strong id="mahjongScore">${score}</strong>
+                    </div>
+
+                    <div class="mahjong-stat">
+                        <small>TILES LEFT</small>
+                        <strong id="mahjongRemaining">${mahjong.length}</strong>
+                    </div>
+
+                    <div class="mahjong-actions">
+                        <button class="mj-control" data-mj-action="sound">
+                            ${soundOn ? "♫ Sound ON" : "♫ Sound OFF"}
+                        </button>
+
+                        <button class="mj-control" data-mj-action="restart">
+                            ↻ Restart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mahjong-tray-area">
+                    <div class="mahjong-tray-title">
+                        MATCHING TRAY <span>4 SLOTS</span>
+                    </div>
+
+                    <div class="mahjong-tray">
+                        ${trayMarkup}
+                    </div>
+                </div>
+
+                <p class="mahjong-message" id="mahjongMessage">
+                    Select an available tile and find its match.
+                </p>
+
+                <div class="mahjong-scroll">
+                    <div class="mahjong-stage">
+                        ${tileMarkup}
+                    </div>
+                </div>
+
+                <p class="mahjong-instructions">
+                    Match identical tiles. Tiles with another tile above
+                    them are blocked. At least one side must be open.
+                </p>
+
+                <div class="mahjong-legend">
+                    <span>✦ Purple glow = Available</span>
+                    <span>Four unmatched tiles = Game over</span>
+                </div>
+
+            </section>
         `;
-
-        let first = null;
-
-        $$(".mahjong-tile", board).forEach(element => {
-            element.addEventListener("click", () => {
-                if (element.classList.contains("hidden")) return;
-
-                if (first === null) {
-                    first = element;
-                    element.style.outline = "3px solid #62dcff";
-                    return;
-                }
-
-                if (first === element) {
-                    first.style.outline = "";
-                    first = null;
-                    return;
-                }
-
-                if (first.textContent === element.textContent) {
-                    first.classList.add("hidden");
-                    element.classList.add("hidden");
-
-                    status("Match found!");
-                } else {
-                    first.style.outline = "";
-                    status("Not a match. Try again.");
-                }
-
-                first = null;
-
-                if (
-                    $$(".mahjong-tile:not(.hidden)", board).length === 0
-                ) {
-                    status("Board cleared! Excellent work!");
-                }
-            });
-        });
-
-        status("Find all matching pairs.");
     }
+
+    function finishMahjong() {
+        gameOver = true;
+
+        board.insertAdjacentHTML("beforeend", `
+            <div class="mahjong-popup">
+                <div class="mahjong-popup-card">
+                    <div class="mj-popup-symbol">✧</div>
+                    <h2>Board Cleared!</h2>
+                    <p>You matched every tile.</p>
+                    <strong>FINAL SCORE: ${score}</strong>
+                    <button data-mj-action="restart">Play Again</button>
+                </div>
+            </div>
+        `);
+
+        updateMahjongStatus("Amazing! You cleared the Mahjong board!");
+        playMahjongSound("match");
+    }
+
+    function endMahjong() {
+        gameOver = true;
+
+        board.insertAdjacentHTML("beforeend", `
+            <div class="mahjong-popup">
+                <div class="mahjong-popup-card">
+                    <div class="mj-popup-symbol">✦</div>
+                    <h2>Game Over</h2>
+                    <p>Your four tray slots are full with unmatched tiles.</p>
+                    <strong>SCORE: ${score}</strong>
+                    <button data-mj-action="restart">Try Again</button>
+                </div>
+            </div>
+        `);
+
+        updateMahjongStatus("Tray full! Start a new game to try again.");
+        playMahjongSound("error");
+    }
+
+    // One delegated click handler for the whole Mahjong board.
+    board.onclick = event => {
+        const actionButton = event.target.closest("[data-mj-action]");
+
+        if (actionButton) {
+            const action = actionButton.dataset.mjAction;
+
+            if (action === "restart") {
+                renderMahjong();
+                return;
+            }
+
+            if (action === "sound") {
+                soundOn = !soundOn;
+                renderMahjongBoard();
+                return;
+            }
+        }
+
+        if (gameOver) return;
+
+        const tileButton = event.target.closest("[data-mj-tile]");
+        if (!tileButton) return;
+
+        const tileId = Number(tileButton.dataset.mjTile);
+        const tile = mahjong.find(item => item.id === tileId);
+
+        if (!tile || !isFree(tile)) return;
+
+        // Remove the selected tile from the board.
+        mahjong = mahjong.filter(item => item.id !== tileId);
+
+        // Check whether its matching tile is already in the tray.
+        const matchingIndex = tray.findIndex(
+            item => item.value === tile.value
+        );
+
+        if (matchingIndex !== -1) {
+            tray.splice(matchingIndex, 1);
+            score += 20;
+
+            playMahjongSound("match");
+            updateMahjongStatus("Beautiful match! +20 points.");
+        } else {
+            tray.push(tile);
+            playMahjongSound("select");
+            updateMahjongStatus("Tile added to your matching tray.");
+        }
+
+        if (mahjong.length === 0 && tray.length === 0) {
+            renderMahjongBoard();
+            finishMahjong();
+            return;
+        }
+
+        if (tray.length >= 4) {
+            renderMahjongBoard();
+            endMahjong();
+            return;
+        }
+
+        renderMahjongBoard();
+
+        const scoreElement = board.querySelector("#mahjongScore");
+        if (scoreElement) scoreElement.textContent = score;
+
+        const remainingElement = board.querySelector("#mahjongRemaining");
+        if (remainingElement) {
+            remainingElement.textContent = mahjong.length;
+        }
+    };
+
+    renderMahjongBoard();
+    updateMahjongStatus("Find matching pairs and clear the board!");
+}
 
 
     // ==========================================
