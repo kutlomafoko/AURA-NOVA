@@ -715,40 +715,44 @@ function renderMahjong() {
     let gameOver = false;
 
 
-// Create the 300 tile positions.
+
+// Create 200 tile positions.
 const positions = [];
 
-// Bottom layer: 144 tiles.
-for (let y = 0; y < 12; y++) {
-    for (let x = 0; x < 12; x++) {
+// Bottom layer: 100 tiles.
+for (let y = 1; y <= 10; y++) {
+    for (let x = 1; x <= 10; x++) {
         positions.push({ x, y, layer: 0 });
     }
 }
 
-// Middle layer: 100 tiles.
-for (let y = 1; y <= 10; y++) {
-    for (let x = 1; x <= 10; x++) {
+// Middle layer: 64 tiles.
+for (let y = 2; y <= 9; y++) {
+    for (let x = 2; x <= 9; x++) {
         positions.push({ x, y, layer: 1 });
     }
 }
 
-// Top layer: 56 tiles.
-for (let y = 2; y <= 8; y++) {
-    for (let x = 2; x <= 9; x++) {
+// Top layer: 36 tiles.
+for (let y = 3; y <= 8; y++) {
+    for (let x = 3; x <= 8; x++) {
         positions.push({ x, y, layer: 2 });
     }
 }
 
-    
-// Generate a hidden clearing order.
+// Generate 100 matching pairs.
 const remaining = positions.map((position, index) => ({
     ...position,
     id: index
 }));
 
 const pairSymbols = shuffle(
-    symbols.flatMap(symbol => Array(5).fill(symbol))
+    symbols.flatMap((symbol, index) =>
+        Array(index < 10 ? 4 : 3).fill(symbol)
+    )
 );
+
+
 
 mahjong = [];
 
