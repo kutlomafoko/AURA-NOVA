@@ -18,8 +18,7 @@
 
     let current = "sudoku";
 
-    let bottles = [];
-    let selectedBottle = null;
+    
     let mahjong = [];
     let blocks = [];
     let nonogram = [];
@@ -599,103 +598,40 @@ updateSudokuTimer();
         cell.focus();
     }
 
+// ==========================================
+// 3D QUANTUM CHESS
+// ==========================================
 
-    // ==========================================
-    // BOTTLE FILL GAME
-    // ==========================================
+function renderQuantumChess() {
+    board.innerHTML = `
+        <section id="quantumChessContainer">
 
-    function renderBottleBoard() {
-        board.innerHTML = `
-            <div class="bottle-row">
-                ${bottles.map((bottle, index) => `
-                    <button
-                        class="bottle"
-                        data-bottle="${index}"
-                        aria-label="Bottle ${index + 1}"
-                    >
-                        ${bottle.map(letter => `
-                            <i
-                                class="liquid"
-                                style="background:${colors["ABC".indexOf(letter)]}"
-                            ></i>
-                        `).join("")}
-                    </button>
-                `).join("")}
+            <div id="quantumChessScene">
+                <div class="quantum-loading">
+                    <h2>⚛️ QUANTUM CHESS</h2>
+                    <p>Preparing the quantum arena...</p>
+                </div>
             </div>
 
-            <p style="text-align:center;color:var(--muted)">
-                Tap a bottle, then tap another to pour one layer.
+            <div class="quantum-controls">
+                <button id="quantumNewGame">
+                    ↻ New Game
+                </button>
+
+                <button id="quantumRotate">
+                    ◈ Rotate Board
+                </button>
+            </div>
+
+            <p id="quantumStatus">
+                Quantum Chess loading...
             </p>
-        `;
 
-        $$(".bottle", board).forEach(element => {
-            element.addEventListener("click", () => {
-                pour(Number(element.dataset.bottle));
-            });
-        });
+        </section>
+    `;
 
-        $$(".bottle", board).forEach(element => {
-            element.classList.toggle(
-                "selected",
-                Number(element.dataset.bottle) === selectedBottle
-            );
-        });
-    }
-
-    function renderBottle() {
-        bottles = [
-            ["A", "B", "C", "A"],
-            ["B", "C", "A", "B"],
-            ["C", "A", "B", "C"],
-            []
-        ];
-
-        selectedBottle = null;
-
-        renderBottleBoard();
-
-        status("Sort each colour into its own bottle.");
-    }
-
-    function pour(index) {
-        if (selectedBottle === null) {
-            if (!bottles[index].length) return;
-
-            selectedBottle = index;
-
-            renderBottleBoard();
-
-            return;
-        }
-
-        const from = bottles[selectedBottle];
-        const to = bottles[index];
-
-        if (
-            index !== selectedBottle &&
-            from.length &&
-            to.length < 4 &&
-            (!to.length || to[to.length - 1] === from[from.length - 1])
-        ) {
-            to.push(from.pop());
-        }
-
-        selectedBottle = null;
-
-        renderBottleBoard();
-
-        const solved = bottles.every(bottle =>
-            bottle.length === 0 ||
-            (
-                bottle.length === 4 &&
-                new Set(bottle).size === 1
-            )
-        );
-
-        if (solved) {
-            status("Great sorting! Puzzle complete!");
-        }
-    }
+    status("Welcome to the Quantum Chess arena!");
+}
 
 
     
@@ -1273,19 +1209,19 @@ top:${2 + tile.y * 7.1 - tile.layer * 0.7}%;
 
         const titles = {
             sudoku: "Sudoku",
-            bottle: "Bottle Fill",
+            quantum: "Quantum chess",
             mahjong: "Mahjong",
             blocks: "Sliding Blocks",
             nonogram: "Nonograms"
         };
 
         const instructions = {
-            sudoku: "Fill each row, column and 3×3 box with numbers 1–9 without repeating.",
-            bottle: "Pour coloured layers between bottles until each bottle contains one colour.",
-            mahjong: "Match identical tiles to clear the board.",
-            blocks: "Slide numbered tiles into the correct order using the empty square.",
-            nonogram: "Use the pattern to uncover the hidden picture."
-        };
+    sudoku: "Fill each row, column and 3×3 box with numbers 1–9 without repeating.",
+    quantum: "Enter the 3D quantum chess arena. Prepare for a new dimension of chess.",
+    mahjong: "Match identical tiles to clear the board.",
+    blocks: "Slide numbered tiles into the correct order using the empty square.",
+    nonogram: "Use the pattern to uncover the hidden picture."
+};
 
         const title = $("#gameTitle");
         const description = $("#gameInstructions");
@@ -1294,12 +1230,12 @@ top:${2 + tile.y * 7.1 - tile.layer * 0.7}%;
         if (description) description.textContent = instructions[game];
 
         const renderers = {
-            sudoku: renderSudoku,
-            bottle: renderBottle,
-            mahjong: renderMahjong,
-            blocks: newBlocks,
-            nonogram: renderNonogram
-        };
+    sudoku: renderSudoku,
+    quantum: renderQuantumChess,
+    mahjong: renderMahjong,
+    blocks: newBlocks,
+    nonogram: renderNonogram
+};
 
         if (renderers[game]) {
             renderers[game]();
