@@ -714,14 +714,6 @@ function renderMahjong() {
     let soundOn = true;
     let gameOver = false;
 
-    // Create 150 matching pairs = 300 tiles.
-    const deck = [];
-
-    symbols.forEach(symbol => {
-        for (let i = 0; i < 10; i++) {
-            deck.push(symbol);
-        }
-    });
 
 // Create the 300 tile positions.
 const positions = [];
@@ -746,6 +738,56 @@ for (let y = 2; y <= 8; y++) {
         positions.push({ x, y, layer: 2 });
     }
 }
+
+    
+// Generate a hidden clearing order.
+const remaining = positions.map((position, index) => ({
+    ...position,
+    id: index
+}));
+
+const pairSymbols = shuffle(
+    symbols.flatMap(symbol => Array(5).fill(symbol))
+);
+
+mahjong = [];
+
+function getAvailableTiles() {
+    return remaining.filter(tile =>
+        !remaining.some(other =>
+            other.layer > tile.layer &&
+            other.x === tile.x &&
+            other.y === tile.y
+        )
+    );
+}
+
+for (const symbol of pairSymbols) {
+    const availableFirst = getAvailableTiles();
+
+    const first = availableFirst[
+        Math.floor(Math.random() * availableFirst.length)
+    ];
+
+    remaining.splice(remaining.indexOf(first), 1);
+
+    const availableSecond = getAvailableTiles();
+
+    const second = availableSecond[
+        Math.floor(Math.random() * availableSecond.length)
+    ];
+
+    remaining.splice(remaining.indexOf(second), 1);
+
+    first.value = symbol;
+    second.value = symbol;
+
+    mahjong.push(first, second);
+}
+
+mahjong = shuffle(mahjong);
+
+    
     function isFree(tile) {
     const isCovered = mahjong.some(other =>
         other.layer > tile.layer &&
