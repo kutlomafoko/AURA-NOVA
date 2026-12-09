@@ -757,7 +757,7 @@ function renderMahjong() {
         layer: position.layer
     }));
 
-    function isFree(tile) {
+
     function isFree(tile) {
     const isCovered = mahjong.some(other =>
         other.layer > tile.layer &&
