@@ -1374,6 +1374,101 @@ top:${2 + tile.y * 7.1 - tile.layer * 0.7}%;
     // START GAME CENTRE
     // ==========================================
 
-    loadGame("sudoku");
+    
+loadGame("sudoku");
+
+// ==========================================
+// AURA NOVA BACKGROUND MUSIC PLAYER
+// ==========================================
+
+const auraAudio = $("#auraAudio");
+const musicPlay = $("#musicPlay");
+const musicNext = $("#musicNext");
+const musicPrevious = $("#musicPrevious");
+const musicShuffle = $("#musicShuffle");
+const musicTitle = $("#musicTitle");
+const musicVolume = $("#musicVolume");
+
+const auraPlaylist = [
+    "music/song1.mp3",
+    "music/song2.mp3",
+    "music/song3.mp3",
+    "music/song4.mp3"
+];
+
+let currentSong = 0;
+let shuffleMusic = false;
+
+function loadAuraSong() {
+    auraAudio.src = auraPlaylist[currentSong];
+    musicTitle.textContent = `Song ${currentSong + 1}`;
+}
+
+async function playAuraMusic() {
+    try {
+        await auraAudio.play();
+        musicPlay.textContent = "Ⅱ";
+    } catch (error) {
+        musicPlay.textContent = "▶";
+        status("Tap Play to start your music.");
+    }
+}
+
+function pauseAuraMusic() {
+    auraAudio.pause();
+    musicPlay.textContent = "▶";
+}
+
+function nextAuraSong() {
+    if (shuffleMusic) {
+        let next;
+
+        do {
+            next = Math.floor(Math.random() * auraPlaylist.length);
+        } while (auraPlaylist.length > 1 && next === currentSong);
+
+        currentSong = next;
+    } else {
+        currentSong = (currentSong + 1) % auraPlaylist.length;
+    }
+
+    loadAuraSong();
+    playAuraMusic();
+}
+
+function previousAuraSong() {
+    currentSong =
+        (currentSong - 1 + auraPlaylist.length) % auraPlaylist.length;
+
+    loadAuraSong();
+    playAuraMusic();
+}
+
+musicPlay.addEventListener("click", () => {
+    if (auraAudio.paused) {
+        playAuraMusic();
+    } else {
+        pauseAuraMusic();
+    }
+});
+
+musicNext.addEventListener("click", nextAuraSong);
+musicPrevious.addEventListener("click", previousAuraSong);
+
+musicShuffle.addEventListener("click", () => {
+    shuffleMusic = !shuffleMusic;
+    musicShuffle.classList.toggle("active", shuffleMusic);
+});
+
+musicVolume.addEventListener("input", () => {
+    auraAudio.volume = Number(musicVolume.value);
+});
+
+auraAudio.volume = 0.5;
+
+auraAudio.addEventListener("ended", nextAuraSong);
+
+loadAuraSong();
 
 })();
+
