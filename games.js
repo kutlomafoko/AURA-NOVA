@@ -1030,8 +1030,8 @@ top:${2 + tile.y * 7.1 - tile.layer * 0.7}%;
     }, 380);
 
     return;
-                } 
-        } else {
+                 
+} else {
             tray.push(tile);
             playMahjongSound("select");
             updateMahjongStatus("Tile added to your matching tray.");
