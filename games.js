@@ -1458,6 +1458,7 @@ musicPrevious.addEventListener("click", previousAuraSong);
 musicShuffle.addEventListener("click", () => {
     shuffleMusic = !shuffleMusic;
     musicShuffle.classList.toggle("active", shuffleMusic);
+    musicShuffle.textContent = shuffleMusic ? "🔀 ON" : "🔀 OFF";
 });
 
 musicVolume.addEventListener("input", () => {
