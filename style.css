@@ -1199,3 +1199,90 @@ body.theme-cyan{--purple:#4bdfff;--blue:#1dafe0;--cyan:#6df6ff}body.theme-pink{-
     accent-color: #a58aff;
 }
 
+
+/* =================================
+   AURA NOVA - 3D QUANTUM CHESS
+================================= */
+
+#quantumChessContainer {
+    width: 100%;
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 16px;
+    border: 1px solid rgba(165, 138, 255, 0.4);
+    border-radius: 24px;
+    background: rgba(8, 12, 35, 0.92);
+    box-shadow: 0 0 30px rgba(125, 75, 255, 0.2);
+    color: white;
+    overflow: hidden;
+}
+
+#quantumChessScene {
+    width: 100%;
+    height: 420px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    background: radial-gradient(
+        circle at center,
+        #25205a,
+        #090d25 65%,
+        #030611
+    );
+}
+
+#quantumChessScene canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+
+.quantum-loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #b99aff;
+}
+
+.quantum-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.quantum-controls button {
+    padding: 12px 20px;
+    border: 1px solid #a58aff;
+    border-radius: 14px;
+    background: rgba(125, 75, 255, 0.2);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.quantum-controls button:active {
+    background: #8055e8;
+}
+
+#quantumStatus {
+    text-align: center;
+    color: #62dcff;
+    margin-top: 16px;
+}
+
+@media (max-width: 600px) {
+    #quantumChessScene {
+        height: 340px;
+    }
+
+    #quantumChessContainer {
+        padding: 9px;
+    }
+}
