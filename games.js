@@ -631,6 +631,9 @@ function renderQuantumChess() {
     `;
 
     status("Welcome to the Quantum Chess arena!");
+    if (window.startQuantumChess) {
+    window.startQuantumChess();
+    }
 }
 
 
