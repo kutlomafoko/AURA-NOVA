@@ -758,29 +758,14 @@ function renderMahjong() {
     }));
 
     function isFree(tile) {
-        // A tile cannot be selected if another tile covers it.
-        const covered = mahjong.some(other =>
-            other.layer > tile.layer &&
-            other.x === tile.x &&
-            other.y === tile.y
-        );
+    function isFree(tile) {
+    const isCovered = mahjong.some(other =>
+        other.layer > tile.layer &&
+        other.x === tile.x &&
+        other.y === tile.y
+    );
 
-        if (covered) return false;
-
-        // At least one horizontal side must be open.
-        const leftBlocked = mahjong.some(other =>
-            other.y === tile.y &&
-            other.x === tile.x - 1 &&
-            other.layer >= tile.layer
-        );
-
-        const rightBlocked = mahjong.some(other =>
-            other.y === tile.y &&
-            other.x === tile.x + 1 &&
-            other.layer >= tile.layer
-        );
-
-        return !leftBlocked || !rightBlocked;
+    return !isCovered;
     }
 
     function playMahjongSound(type) {
