@@ -1140,4 +1140,62 @@ body.theme-cyan{--purple:#4bdfff;--blue:#1dafe0;--cyan:#6df6ff}body.theme-pink{-
         flex: 1;
     }
 }
-  
+
+   
+/* AURA NOVA MUSIC PLAYER */
+
+.aura-music-player {
+    margin: 20px auto;
+    padding: 18px;
+    max-width: 450px;
+    border: 1px solid rgba(165, 138, 255, 0.4);
+    border-radius: 22px;
+    background: rgba(35, 22, 75, 0.65);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 25px rgba(165, 138, 255, 0.2);
+    color: white;
+    text-align: center;
+}
+
+.music-info span {
+    display: block;
+    color: #a58aff;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.music-info strong {
+    display: block;
+    margin: 10px;
+    font-size: 18px;
+}
+
+.music-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.music-controls button {
+    width: 43px;
+    height: 43px;
+    border: 1px solid #a58aff;
+    border-radius: 50%;
+    color: white;
+    background: rgba(165, 138, 255, 0.2);
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.music-controls button:hover,
+.music-controls button.active {
+    background: #8055e8;
+    box-shadow: 0 0 15px #a58aff;
+}
+
+#musicVolume {
+    width: 75%;
+    accent-color: #a58aff;
+}
+
