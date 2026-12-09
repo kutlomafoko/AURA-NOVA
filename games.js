@@ -929,7 +929,6 @@ top:${2 + tile.y * 7.1 - tile.layer * 0.7}%;
                 </p>
 
                 <div class="mahjong-legend">
-                    <span>✦ Purple glow = Available</span>
                     <span>Four unmatched tiles = Game over</span>
                 </div>
 
@@ -1028,7 +1027,6 @@ top:${2 + tile.y * 7.1 - tile.layer * 0.7}%;
 
     setTimeout(() => {
         tray.splice(matchingIndex, 1);
-        mahjong = mahjong.filter(item => item.id !== tileId);
         score += 20;
         gameOver = false;
 
@@ -1046,7 +1044,7 @@ top:${2 + tile.y * 7.1 - tile.layer * 0.7}%;
         }
 
         updateMahjongStatus("Beautiful match! +20 points.");
-    }, 380);
+    }, 190);
 
     return;
                  
