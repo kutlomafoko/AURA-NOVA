@@ -1036,74 +1036,79 @@ top:${2 + tile.y * 7.1 - tile.layer * 0.7}%;
     updateMahjongStatus("Find matching pairs and clear the board!");
 }
 
-
-// ==========================================
-// AURA NOVA PURPLE PIANO TILES
-// ==========================================
-
-function stopPianoTiles() {
-    if (pianoCleanup) {
-        pianoCleanup();
-        pianoCleanup = null;
-    }
-}
-
 function renderPianoTiles() {
     stopPianoTiles();
 
-    let mode = "song";
     let difficulty = "easy";
+    let songIndex = 0;
     let score = 0;
     let combo = 0;
     let lives = 5;
+    let coins = 0;
+
     let running = false;
+    let paused = false;
+    let phase = "song";
+
     let animationId = null;
     let lastTime = 0;
     let spawnTimer = 0;
-    let songIndex = 0;
     let noteIndex = 0;
+    let coinTime = 15;
+    let coinSpawnTimer = 0;
+    let nextId = 0;
+
     let audio = null;
     let tiles = [];
+    let coinTiles = [];
 
+    // Seven original melodies, each with a longer sequence.
     const songs = [
-    {
-        name: "Starlight Melody",
-        notes: [0, 1, 2, 1, 3, 2, 1, 0, 2, 3, 2, 1]
-    },
-    {
-        name: "Moonlight Dreams",
-        notes: [2, 2, 1, 0, 1, 2, 3, 2, 1, 0, 1, 3]
-    },
-    {
-        name: "Purple Galaxy",
-        notes: [0, 2, 1, 3, 2, 0, 1, 2, 3, 1, 0, 3]
-    },
-    {
-        name: "Crystal Rain",
-        notes: [3, 2, 1, 2, 0, 1, 3, 2, 0, 2, 1, 3]
-    },
-    {
-        name: "Dreamy Clouds",
-        notes: [0, 0, 2, 3, 2, 1, 0, 1, 2, 3, 1, 0]
-    },
-    {
-        name: "Neon Heartbeat",
-        notes: [1, 3, 1, 2, 0, 2, 3, 1, 0, 3, 2, 1]
-    },
-    {
-        name: "Galaxy Lights",
-        notes: [2, 0, 3, 1, 2, 3, 0, 1, 3, 2, 1, 0]
-    }
-];
+        {
+            name: "Starlight Melody",
+            notes: [0,1,2,1,3,2,1,0,2,3,2,1,0,2,3,1]
+        },
+        {
+            name: "Moonlight Dreams",
+            notes: [2,2,1,0,1,2,3,2,1,0,1,3,2,1,0,2]
+        },
+        {
+            name: "Purple Galaxy",
+            notes: [0,2,1,3,2,0,1,2,3,1,0,3,2,1,3,0]
+        },
+        {
+            name: "Crystal Rain",
+            notes: [3,2,1,2,0,1,3,2,0,2,1,3,1,0,2,3]
+        },
+        {
+            name: "Dreamy Clouds",
+            notes: [0,0,2,3,2,1,0,1,2,3,1,0,2,1,3,2]
+        },
+        {
+            name: "Neon Heartbeat",
+            notes: [1,3,1,2,0,2,3,1,0,3,2,1,3,0,2,1]
+        },
+        {
+            name: "Galaxy Lights",
+            notes: [2,0,3,1,2,3,0,1,3,2,1,0,2,3,1,0]
+        }
+    ];
 
-    const speeds = {
-        easy: 0.00019,
-        medium: 0.00027,
-        hard: 0.00036
-    };
-
+    // Four different piano notes.
     const frequencies = [261.63, 293.66, 329.63, 392.00];
 
+    // Repeat each melody four times for a longer challenge.
+    function getMelody() {
+        const pattern = songs[songIndex].notes;
+        return [
+            ...pattern,
+            ...pattern,
+            ...pattern,
+            ...pattern
+        ];
+    }
+
+    // Longer electronic piano tones.
     function playNote(lane) {
         try {
             const AudioContextClass =
@@ -1115,23 +1120,44 @@ function renderPianoTiles() {
 
             if (audio.state === "suspended") audio.resume();
 
+            const now = audio.currentTime;
+            const duration = 0.85;
+
             const oscillator = audio.createOscillator();
+            const harmonic = audio.createOscillator();
             const gain = audio.createGain();
 
-            oscillator.type = "sine";
+            oscillator.type = "triangle";
             oscillator.frequency.value = frequencies[lane];
 
-            gain.gain.setValueAtTime(0.12, audio.currentTime);
+            harmonic.type = "sine";
+            harmonic.frequency.value = frequencies[lane] * 2;
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(0.13, now + 0.04);
             gain.gain.exponentialRampToValueAtTime(
-                0.001,
-                audio.currentTime + 0.45
+                0.0001,
+                now + duration
             );
 
-            oscillator.connect(gain);
+            const mainGain = audio.createGain();
+            const harmonicGain = audio.createGain();
+
+            mainGain.gain.value = 0.85;
+            harmonicGain.gain.value = 0.15;
+
+            oscillator.connect(mainGain);
+            harmonic.connect(harmonicGain);
+
+            mainGain.connect(gain);
+            harmonicGain.connect(gain);
             gain.connect(audio.destination);
 
-            oscillator.start();
-            oscillator.stop(audio.currentTime + 0.45);
+            oscillator.start(now);
+            harmonic.start(now);
+
+            oscillator.stop(now + duration);
+            harmonic.stop(now + duration);
         } catch (error) {
             console.warn("Piano sound unavailable.");
         }
@@ -1143,7 +1169,7 @@ function renderPianoTiles() {
 
                 <header class="piano-header">
                     <div>
-                        <small>YOUR PIANO EXPERIENCE</small>
+                        <small>AURA NOVA MUSIC CHALLENGE</small>
                         <h2>🎹 PURPLE PIANO TILES</h2>
                     </div>
 
@@ -1153,18 +1179,25 @@ function renderPianoTiles() {
                 </header>
 
                 <div class="piano-stats">
-                    <div><small>SCORE</small><strong id="pianoScore">0</strong></div>
-                    <div><small>COMBO</small><strong id="pianoCombo">0</strong></div>
-                    <div><small>LIVES</small><strong id="pianoLives">♥ ♥ ♥ ♥ ♥</strong></div>
-                </div>
+                    <div>
+                        <small>SCORE</small>
+                        <strong id="pianoScore">0</strong>
+                    </div>
 
-                <div class="piano-modes">
-                    <button class="piano-mode active" data-mode="free">
-                        ♫ Free Piano
-                    </button>
-                    <button class="piano-mode" data-mode="song">
-                        ✦ Song Challenge
-                    </button>
+                    <div>
+                        <small>COMBO</small>
+                        <strong id="pianoCombo">0</strong>
+                    </div>
+
+                    <div>
+                        <small>LIVES</small>
+                        <strong id="pianoLives">♥ ♥ ♥ ♥ ♥</strong>
+                    </div>
+
+                    <div>
+                        <small>COINS</small>
+                        <strong id="pianoCoins">0</strong>
+                    </div>
                 </div>
 
                 <div class="piano-settings">
@@ -1178,34 +1211,47 @@ function renderPianoTiles() {
                     </label>
 
                     <label>
-                        Melody
+                        Choose Melody
                         <select id="pianoSong">
-                            <option value="0">Starlight Melody</option>
-                            <option value="1">Moonlight Dreams</option>
-                            <option value="2">Purple Galaxy</option>
+                            ${songs.map((song, index) => `
+                                <option value="${index}">
+                                    ${song.name}
+                                </option>
+                            `).join("")}
                         </select>
                     </label>
                 </div>
 
                 <p class="piano-message" id="pianoMessage">
-                    Choose a mode to begin!
+                    Choose your melody and press Start!
                 </p>
 
                 <div class="piano-playfield" id="pianoPlayfield">
+
                     <div class="piano-lanes">
                         ${[0,1,2,3].map(lane => `
-                            <button class="piano-lane" data-lane="${lane}">
+                            <button
+                                class="piano-lane"
+                                data-lane="${lane}"
+                                type="button"
+                            >
                                 <span>${["C","D","E","G"][lane]}</span>
                             </button>
                         `).join("")}
                     </div>
+
                     <div class="piano-hit-line"></div>
+
                     <div class="piano-falling" id="pianoFalling"></div>
+
                     <div class="piano-start-overlay" id="pianoOverlay">
                         <h3>READY TO PLAY?</h3>
-                        <p>Choose Free Piano or Song Challenge.</p>
-                        <button data-piano="start">START PLAYING</button>
+                        <p>Follow the falling melody!</p>
+                        <button data-piano="start">
+                            ▶ START CHALLENGE
+                        </button>
                     </div>
+
                 </div>
 
                 <div class="piano-bottom">
@@ -1214,9 +1260,10 @@ function renderPianoTiles() {
                 </div>
 
                 <p class="piano-help">
-                    Tap the glowing falling tiles when they reach the bottom.
-                    In Free Piano, tap any key to play a note.
+                    Tap the falling tiles as they reach the glowing line.
+                    Complete Hard mode to unlock the bonus coin round!
                 </p>
+
             </section>
         `;
     }
@@ -1224,44 +1271,18 @@ function renderPianoTiles() {
     function updateStats() {
         $("#pianoScore", board).textContent = score;
         $("#pianoCombo", board).textContent = combo;
+        $("#pianoCoins", board).textContent = coins;
+
         $("#pianoLives", board).textContent =
             "♥ ".repeat(lives) + "♡ ".repeat(5 - lives);
     }
 
     function message(text) {
-        $("#pianoMessage", board).textContent = text;
+        const element = $("#pianoMessage", board);
+
+        if (element) element.textContent = text;
+
         status(text);
-    }
-
-    function setMode(nextMode) {
-        mode = nextMode;
-        stopGame();
-
-        $$(".piano-mode", board).forEach(button => {
-            button.classList.toggle(
-                "active",
-                button.dataset.mode === mode
-            );
-        });
-        
-
-        tiles = [];
-        score = 0;
-        combo = 0;
-        lives = 5;
-        noteIndex = 0;
-        spawnTimer = 0;
-
-        $("#pianoFalling", board).innerHTML = "";
-        updateStats();
-
-        $("#pianoOverlay", board).style.display = "flex";
-
-        message(
-            mode === "free"
-                ? "Free Piano: tap any of the four keys!"
-                : "Song Challenge: follow the falling melody!"
-        );
     }
 
     function stopGame() {
@@ -1273,16 +1294,38 @@ function renderPianoTiles() {
         }
     }
 
-    function startGame() {
+    function showOverlay(title, description, buttonText) {
+        const overlay = $("#pianoOverlay", board);
 
+        overlay.style.display = "flex";
+
+        overlay.innerHTML = `
+            <h3>${title}</h3>
+            <p>${description}</p>
+            <button data-piano="start">${buttonText}</button>
+        `;
+    }
+
+    function startGame() {
         stopGame();
+
+        phase = "song";
+        paused = false;
 
         score = 0;
         combo = 0;
         lives = 5;
+        coins = 0;
+
         noteIndex = 0;
         spawnTimer = 0;
+        coinSpawnTimer = 0;
+        coinTime = 15;
+
         tiles = [];
+        coinTiles = [];
+
+        nextId = 0;
 
         $("#pianoFalling", board).innerHTML = "";
         $("#pianoOverlay", board).style.display = "none";
@@ -1292,41 +1335,199 @@ function renderPianoTiles() {
         running = true;
         lastTime = 0;
 
-        message("Song Challenge started! Follow the melody!");
+        message(
+            `${songs[songIndex].name} is starting! Follow the melody!`
+        );
 
         animationId = requestAnimationFrame(gameLoop);
     }
 
     function spawnTile() {
-        const pattern = songs[songIndex].notes;
+        const melody = getMelody();
 
-        if (noteIndex >= pattern.length) {
-            if (tiles.length === 0) {
-                stopGame();
-                message(`Melody completed! Final score: ${score}`);
-                return;
-            }
-            return;
-        }
+        if (noteIndex >= melody.length) return;
 
-        const lane = pattern[noteIndex++];
+        const lane = melody[noteIndex++];
 
         const tile = {
+            id: nextId++,
             lane,
             y: -15,
-            element: document.createElement("div")
+            element: document.createElement("button")
         };
 
+        tile.element.type = "button";
         tile.element.className = "piano-falling-tile";
-tile.element.dataset.hitLane = lane;
-tile.element.textContent = ["C", "D", "E", "G"][lane];
-tile.element.style.pointerEvents = "auto";
-tile.element.style.cursor = "pointer";
+        tile.element.dataset.tileId = tile.id;
+        tile.element.textContent = ["C","D","E","G"][lane];
+        tile.element.setAttribute("aria-label", "Play piano note");
+
         tile.element.style.left = `${lane * 25}%`;
+        tile.element.style.top = "-15%";
 
         $("#pianoFalling", board).appendChild(tile.element);
 
         tiles.push(tile);
+    }
+
+    // Directly tap a specific falling tile.
+    function hitTile(tile) {
+        if (!running || phase !== "song") return;
+
+        playNote(tile.lane);
+
+        tile.element.remove();
+
+        tiles = tiles.filter(item => item.id !== tile.id);
+
+        score += 10 + combo;
+        combo++;
+
+        updateStats();
+
+        message("✦ PERFECT! Keep the melody going!");
+    }
+
+    // Lane buttons also work when a tile reaches the hit zone.
+    function tapLane(lane) {
+        if (!running) return;
+
+        if (phase === "coins") {
+            const coin = coinTiles.find(item =>
+                item.lane === lane && item.y >= 65 && item.y <= 105
+            );
+
+            if (coin) collectCoin(coin);
+            return;
+        }
+
+        if (phase !== "song") return;
+
+        const hit = tiles.find(item =>
+            item.lane === lane &&
+            item.y >= 65 &&
+            item.y <= 105
+        );
+
+        if (hit) {
+            hitTile(hit);
+        } else {
+            combo = 0;
+            lives--;
+
+            updateStats();
+            message("Missed! Find the next glowing tile.");
+
+            if (lives <= 0) {
+                finishGameOver();
+            }
+        }
+    }
+
+    function finishGameOver() {
+        stopGame();
+
+        showOverlay(
+            "GAME OVER",
+            `Your final score was ${score}. Try the melody again!`,
+            "↻ TRY AGAIN"
+        );
+
+        message("Challenge ended. You can try again!");
+    }
+
+    function finishSong() {
+        if (phase !== "song") return;
+
+        if (difficulty === "hard") {
+            startCoinRound();
+            return;
+        }
+
+        stopGame();
+
+        phase = "done";
+
+        showOverlay(
+            "MELODY COMPLETED!",
+            `Amazing! You scored ${score} points.`,
+            "PLAY AGAIN"
+        );
+
+        message("You completed the melody!");
+    }
+
+    // Bonus round after completing Hard difficulty.
+    function startCoinRound() {
+        phase = "coins";
+
+        coinTime = 15;
+        coinSpawnTimer = 0;
+        coinTiles = [];
+
+        $("#pianoFalling", board).innerHTML = "";
+
+        showOverlay(
+            "BONUS ROUND!",
+            "Collect as many fast-moving purple coins as you can!",
+            "COLLECT COINS"
+        );
+
+        const startButton = $("#pianoOverlay button", board);
+
+        startButton.dataset.piano = "coins";
+
+        message("Bonus unlocked! Get ready to collect coins!");
+    }
+
+    function spawnCoin() {
+        const lane = Math.floor(Math.random() * 4);
+
+        const coin = {
+            id: nextId++,
+            lane,
+            y: -12,
+            element: document.createElement("button")
+        };
+
+        coin.element.type = "button";
+        coin.element.className = "piano-coin";
+        coin.element.dataset.coinId = coin.id;
+        coin.element.textContent = "🪙";
+        coin.element.style.left = `${lane * 25}%`;
+        coin.element.style.top = "-12%";
+
+        $("#pianoFalling", board).appendChild(coin.element);
+
+        coinTiles.push(coin);
+    }
+
+    function collectCoin(coin) {
+        if (!running || phase !== "coins") return;
+
+        coin.element.remove();
+
+        coinTiles = coinTiles.filter(item => item.id !== coin.id);
+
+        coins++;
+        score += 5;
+
+        updateStats();
+        message(`🪙 Coin collected! ${coins} coins so far!`);
+    }
+
+    function finishCoinRound() {
+        stopGame();
+
+        phase = "done";
+
+        showOverlay(
+            "COIN ROUND COMPLETE!",
+            `You collected ${coins} coins and earned ${score} points!`,
+            "PLAY AGAIN"
+        );
+
+        message("Congratulations! Your bonus round is complete!");
     }
 
     function gameLoop(time) {
@@ -1335,108 +1536,131 @@ tile.element.style.cursor = "pointer";
         if (!lastTime) lastTime = time;
 
         const delta = Math.min(time - lastTime, 40);
+
         lastTime = time;
 
-        spawnTimer += delta;
+        if (phase === "song") {
+            spawnTimer += delta;
 
-        const spawnDelay = {
-            easy: 1150,
-            medium: 850,
-            hard: 650
-        }[difficulty];
+            const spawnDelay = {
+                easy: 780,
+                medium: 570,
+                hard: 420
+            }[difficulty];
 
-        if (spawnTimer >= spawnDelay) {
-            spawnTimer = 0;
-            spawnTile();
-        }
+            if (spawnTimer >= spawnDelay) {
+                spawnTimer = 0;
+                spawnTile();
+            }
 
-        const speed = speeds[difficulty];
+            const speed = {
+                easy: 0.00028,
+                medium: 0.00038,
+                hard: 0.00048
+            }[difficulty];
 
-        tiles.forEach(tile => {
-            tile.y += delta * speed * 100;
+            tiles.forEach(tile => {
+                tile.y += delta * speed * 100;
+                tile.element.style.top = `${tile.y}%`;
+            });
 
-            tile.element.style.top = `${tile.y}%`;
-        });
+            const missed = tiles.filter(tile => tile.y > 105);
 
-        const missed = tiles.filter(tile => tile.y > 100);
+            missed.forEach(tile => {
+                tile.element.remove();
 
-        missed.forEach(tile => {
-            tile.element.remove();
-            tiles = tiles.filter(item => item !== tile);
+                tiles = tiles.filter(item => item.id !== tile.id);
 
-            lives--;
-            combo = 0;
-            updateStats();
+                lives--;
+                combo = 0;
+
+                updateStats();
+            });
 
             if (lives <= 0) {
-                stopGame();
-                message(`Game over! Your score was ${score}.`);
-                $("#pianoOverlay", board).style.display = "flex";
-                $("#pianoOverlay h3", board).textContent = "GAME OVER";
+                finishGameOver();
                 return;
             }
-        });
+
+            if (
+                noteIndex >= getMelody().length &&
+                tiles.length === 0
+            ) {
+                finishSong();
+                return;
+            }
+        }
+
+        if (phase === "coins") {
+            coinTime -= delta / 1000;
+            coinSpawnTimer += delta;
+
+            if (coinSpawnTimer >= 380) {
+                coinSpawnTimer = 0;
+                spawnCoin();
+            }
+
+            // Fast-moving bonus coins.
+            coinTiles.forEach(coin => {
+                coin.y += delta * 0.055;
+                coin.element.style.top = `${coin.y}%`;
+            });
+
+            const missedCoins = coinTiles.filter(
+                coin => coin.y > 110
+            );
+
+            missedCoins.forEach(coin => {
+                coin.element.remove();
+
+                coinTiles = coinTiles.filter(
+                    item => item.id !== coin.id
+                );
+            });
+
+            message(
+                `BONUS ROUND: ${Math.max(0, Math.ceil(coinTime))} seconds · ${coins} coins`
+            );
+
+            if (coinTime <= 0) {
+                finishCoinRound();
+                return;
+            }
+        }
 
         if (running) {
             animationId = requestAnimationFrame(gameLoop);
         }
     }
 
-    function tapLane(lane) {
-        playNote(lane);
-
-        const key = board.querySelector(
-            `[data-lane="${lane}"]`
-        );
-
-        if (key) {
-            key.classList.add("piano-pressed");
-            setTimeout(() => key.classList.remove("piano-pressed"), 140);
-        }
-
-
-        if (!running) return;
-
-        const hit = tiles.find(tile =>
-            tile.lane === lane &&
-            tile.y >= 70 &&
-            tile.y <= 105
-        );
-
-        if (hit) {
-            hit.element.remove();
-            tiles = tiles.filter(tile => tile !== hit);
-
-            score += 10 + combo;
-            combo++;
-
-            updateStats();
-            message("Perfect! Keep the rhythm!");
-        } else {
-            combo = 0;
-            lives--;
-
-            updateStats();
-            message("Missed! Keep trying!");
-
-            if (lives <= 0) {
-                stopGame();
-                message(`Game over! Your score was ${score}.`);
-                $("#pianoOverlay", board).style.display = "flex";
-                $("#pianoOverlay h3", board).textContent = "GAME OVER";
-            }
-        }
-    }
-
     render();
 
+    // One click handler for the entire piano game.
     board.onclick = event => {
-        const fallingTile = event.target.closest("[data-hit-lane]");
 
-if (fallingTile) {
-    tapLane(Number(fallingTile.dataset.hitLane));
-    return;
-}
+        const tileButton = event.target.closest("[data-tile-id]");
+
+        if (tileButton) {
+            const tile = tiles.find(
+                item => item.id === Number(tileButton.dataset.tileId)
+            );
+
+            if (tile) hitTile(tile);
+
+            return;
+        }
+
+        const coinButton = event.target.closest("[data-coin-id]");
+
+        if (coinButton) {
+            const coin = coinTiles.find(
+                item => item.id === Number(coinButton.dataset.coinId)
+            );
+
+            if (coin) collectCoin(coin);
+
+            return;
+        }
 
         const laneButton = event.target.closest("[data-lane]");
 
@@ -1449,26 +1673,53 @@ if (fallingTile) {
 
         if (!action) return;
 
-        if (action.dataset.piano === "start") {
+        const type = action.dataset.piano;
+
+        if (type === "start" || type === "restart") {
             startGame();
-        } else if (action.dataset.piano === "pause") {
+        }
+
+        if (type === "coins") {
+            stopGame();
+
+            phase = "coins";
+            coinTime = 15;
+            coinSpawnTimer = 0;
+            coinTiles = [];
+
+            $("#pianoFalling", board).innerHTML = "";
+            $("#pianoOverlay", board).style.display = "none";
+
+            running = true;
+            paused = false;
+            lastTime = 0;
+
+            animationId = requestAnimationFrame(gameLoop);
+        }
+
+        if (type === "pause") {
             if (running) {
                 stopGame();
-                message("Game paused.");
-            } else if (mode === "song") {
-                startGame();
+                paused = true;
+                message("Game paused. Press Start to continue.");
+            } else if (paused) {
+                paused = false;
+                running = true;
+                lastTime = 0;
+                animationId = requestAnimationFrame(gameLoop);
+                message("Game resumed!");
             }
-        } else if (action.dataset.piano === "restart") {
-            startGame();
         }
     };
 
     $("#pianoDifficulty", board).addEventListener("change", event => {
         difficulty = event.target.value;
+        message(`Difficulty set to ${difficulty}.`);
     });
 
     $("#pianoSong", board).addEventListener("change", event => {
         songIndex = Number(event.target.value);
+        message(`${songs[songIndex].name} selected. Press Start!`);
     });
 
     pianoCleanup = () => {
@@ -1481,8 +1732,14 @@ if (fallingTile) {
         }
     };
 
-    message("Choose Free Piano or Song Challenge!");
+    updateStats();
+    message("Choose a melody and difficulty, then press Start!");
 }
+
+
+
+        
+            
 
     
                     
