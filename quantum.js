@@ -21,6 +21,112 @@ window.startQuantumChess = function () {
     container.innerHTML = "";
 
     const chess = new Chess();
+        // ==========================================
+    // STOCKFISH COMPUTER OPPONENT
+    // You are White. The computer is Black.
+    // ==========================================
+
+    let engineReady = false;
+    let computerThinking = false;
+
+    const engineCode = `
+        self.Module = {
+            locateFile: function (file) {
+                return "https://cdn.jsdelivr.net/npm/stockfish@19.0.1/" + file;
+            }
+        };
+
+        importScripts(
+            "https://cdn.jsdelivr.net/npm/stockfish@19.0.1/stockfish-19-lite-single.js"
+        );
+    `;
+
+    const engineBlob = new Blob([engineCode], {
+        type: "text/javascript"
+    });
+
+    const engineURL = URL.createObjectURL(engineBlob);
+    const stockfish = new Worker(engineURL);
+
+    stockfish.onmessage = function (event) {
+        const message = String(event.data);
+
+        if (message === "uciok") {
+            stockfish.postMessage("isready");
+        }
+
+        if (message === "readyok") {
+            engineReady = true;
+            status.textContent = "Computer ready! Your turn as White.";
+
+            if (chess.turn() === "b" && !chess.isGameOver()) {
+                makeComputerMove();
+            }
+        }
+
+        if (message.startsWith("bestmove")) {
+
+    // Ignore an old computer response after restarting.
+    if (chess.turn() !== "b" || chess.isGameOver()) {
+        computerThinking = false;
+        return;
+    }
+
+    const bestMove = message.split(" ")[1];
+
+            computerThinking = false;
+
+            if (!bestMove || bestMove === "(none)") {
+                updateStatus();
+                return;
+            }
+
+            const from = bestMove.substring(0, 2);
+            const to = bestMove.substring(2, 4);
+            const promotion = bestMove[4] || "q";
+
+            try {
+                chess.move({
+                    from,
+                    to,
+                    promotion
+                });
+
+                selectedSquare = null;
+                legalTargets = [];
+                clearHighlights();
+                drawPieces();
+                updateStatus();
+
+            } catch (error) {
+                console.error("Computer move error:", error);
+                status.textContent = "Computer move failed. Please restart.";
+            }
+        }
+    };
+
+    stockfish.onerror = function (error) {
+        console.error("Stockfish engine error:", error);
+        status.textContent = "Computer engine could not load. Check your internet connection.";
+        computerThinking = false;
+    };
+
+    stockfish.postMessage("uci");
+
+    function makeComputerMove() {
+        if (
+            !engineReady ||
+            computerThinking ||
+            chess.turn() !== "b" ||
+            chess.isGameOver()
+        ) return;
+
+        computerThinking = true;
+        status.textContent = "Computer is thinking...";
+
+        stockfish.postMessage("position fen " + chess.fen());
+        stockfish.postMessage("go depth 10");
+    }
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color("#080b24");
@@ -299,7 +405,10 @@ window.startQuantumChess = function () {
     }
 
     function selectSquare(square) {
-        if (chess.isGameOver()) return;
+    if (chess.isGameOver()) return;
+
+    // The player can only move White's pieces.
+    if (computerThinking || chess.turn() !== "w") return;
 
         const piece = chess.get(square);
 
@@ -317,8 +426,12 @@ window.startQuantumChess = function () {
                     selectedSquare = null;
                     legalTargets = [];
                     clearHighlights();
-                    drawPieces();
+                                        drawPieces();
                     updateStatus();
+
+                    // Let the computer respond as Black.
+                    makeComputerMove();
+
                     return;
                 } catch (error) {
                     console.warn("Move not allowed:", error);
@@ -373,16 +486,21 @@ window.startQuantumChess = function () {
     }
 
     renderer.domElement.addEventListener("pointerdown", onPointerDown);
+function resetGame() {
+    stockfish.postMessage("stop");
+    stockfish.postMessage("ucinewgame");
 
-    function resetGame() {
-        chess.reset();
-        selectedSquare = null;
-        legalTargets = [];
-        clearHighlights();
-        drawPieces();
-        updateStatus();
-    }
+    computerThinking = false;
+    chess.reset();
 
+    selectedSquare = null;
+    legalTargets = [];
+
+    clearHighlights();
+    drawPieces();
+    updateStatus();
+}
+    
     function rotateBoard() {
         const current = camera.position.clone();
 
