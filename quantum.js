@@ -1,7 +1,11 @@
+import * as THREE from "three";
 
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
-import { OrbitControls } from "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/controls/OrbitControls.js";
-import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm";
+import { OrbitControls } from
+    "three/addons/controls/OrbitControls.js";
+
+import { Chess } from
+    "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm";
+
 
 window.startQuantumChess = function () {
     const container = document.getElementById("quantumChessScene");
