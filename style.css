@@ -1537,3 +1537,15 @@ body.theme-cyan{--purple:#4bdfff;--blue:#1dafe0;--cyan:#6df6ff}body.theme-pink{-
         height: 55px;
     }
 }   
+
+.piano-falling-tile {
+    pointer-events: auto !important;
+    cursor: pointer;
+    touch-action: manipulation;
+    z-index: 4;
+}
+
+.piano-lane {
+    touch-action: manipulation;
+    cursor: pointer;
+   }
