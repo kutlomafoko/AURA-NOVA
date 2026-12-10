@@ -20,8 +20,9 @@
 
     
     let mahjong = [];
-    let blocks = [];
-    let nonogram = [];
+    let pianoCleanup = null;
+    
+    
 
     const colors = [
         "#f25e9b",
@@ -1036,174 +1037,454 @@ top:${2 + tile.y * 7.1 - tile.layer * 0.7}%;
 }
 
 
-    // ==========================================
-    // SLIDING BLOCKS GAME
-    // ==========================================
+// ==========================================
+// AURA NOVA PURPLE PIANO TILES
+// ==========================================
 
-    function isSolvedBlocks() {
-        return blocks.every(
-            (value, index) => value === (index + 1) % 16
+function stopPianoTiles() {
+    if (pianoCleanup) {
+        pianoCleanup();
+        pianoCleanup = null;
+    }
+}
+
+function renderPianoTiles() {
+    stopPianoTiles();
+
+    let mode = "free";
+    let difficulty = "easy";
+    let score = 0;
+    let combo = 0;
+    let lives = 5;
+    let running = false;
+    let animationId = null;
+    let lastTime = 0;
+    let spawnTimer = 0;
+    let songIndex = 0;
+    let noteIndex = 0;
+    let audio = null;
+    let tiles = [];
+
+    const songs = [
+        {
+            name: "Starlight Melody",
+            notes: [0, 1, 2, 1, 3, 2, 1, 0, 2, 3, 2, 1]
+        },
+        {
+            name: "Moonlight Dreams",
+            notes: [2, 2, 1, 0, 1, 2, 3, 2, 1, 0, 1, 3]
+        },
+        {
+            name: "Purple Galaxy",
+            notes: [0, 2, 1, 3, 2, 0, 1, 2, 3, 1, 0, 3]
+        }
+    ];
+
+    const speeds = {
+        easy: 0.00019,
+        medium: 0.00027,
+        hard: 0.00036
+    };
+
+    const frequencies = [261.63, 293.66, 329.63, 392.00];
+
+    function playNote(lane) {
+        try {
+            const AudioContextClass =
+                window.AudioContext || window.webkitAudioContext;
+
+            if (!AudioContextClass) return;
+
+            if (!audio) audio = new AudioContextClass();
+
+            if (audio.state === "suspended") audio.resume();
+
+            const oscillator = audio.createOscillator();
+            const gain = audio.createGain();
+
+            oscillator.type = "sine";
+            oscillator.frequency.value = frequencies[lane];
+
+            gain.gain.setValueAtTime(0.12, audio.currentTime);
+            gain.gain.exponentialRampToValueAtTime(
+                0.001,
+                audio.currentTime + 0.45
+            );
+
+            oscillator.connect(gain);
+            gain.connect(audio.destination);
+
+            oscillator.start();
+            oscillator.stop(audio.currentTime + 0.45);
+        } catch (error) {
+            console.warn("Piano sound unavailable.");
+        }
+    }
+
+    function render() {
+        board.innerHTML = `
+            <section class="piano-shell">
+
+                <header class="piano-header">
+                    <div>
+                        <small>YOUR PIANO EXPERIENCE</small>
+                        <h2>🎹 PURPLE PIANO TILES</h2>
+                    </div>
+
+                    <button class="piano-restart" data-piano="restart">
+                        ↻ Restart
+                    </button>
+                </header>
+
+                <div class="piano-stats">
+                    <div><small>SCORE</small><strong id="pianoScore">0</strong></div>
+                    <div><small>COMBO</small><strong id="pianoCombo">0</strong></div>
+                    <div><small>LIVES</small><strong id="pianoLives">♥ ♥ ♥ ♥ ♥</strong></div>
+                </div>
+
+                <div class="piano-modes">
+                    <button class="piano-mode active" data-mode="free">
+                        ♫ Free Piano
+                    </button>
+                    <button class="piano-mode" data-mode="song">
+                        ✦ Song Challenge
+                    </button>
+                </div>
+
+                <div class="piano-settings">
+                    <label>
+                        Difficulty
+                        <select id="pianoDifficulty">
+                            <option value="easy">Easy</option>
+                            <option value="medium">Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Melody
+                        <select id="pianoSong">
+                            <option value="0">Starlight Melody</option>
+                            <option value="1">Moonlight Dreams</option>
+                            <option value="2">Purple Galaxy</option>
+                        </select>
+                    </label>
+                </div>
+
+                <p class="piano-message" id="pianoMessage">
+                    Choose a mode to begin!
+                </p>
+
+                <div class="piano-playfield" id="pianoPlayfield">
+                    <div class="piano-lanes">
+                        ${[0,1,2,3].map(lane => `
+                            <button class="piano-lane" data-lane="${lane}">
+                                <span>${["C","D","E","G"][lane]}</span>
+                            </button>
+                        `).join("")}
+                    </div>
+                    <div class="piano-hit-line"></div>
+                    <div class="piano-falling" id="pianoFalling"></div>
+                    <div class="piano-start-overlay" id="pianoOverlay">
+                        <h3>READY TO PLAY?</h3>
+                        <p>Choose Free Piano or Song Challenge.</p>
+                        <button data-piano="start">START PLAYING</button>
+                    </div>
+                </div>
+
+                <div class="piano-bottom">
+                    <button data-piano="start">▶ Start</button>
+                    <button data-piano="pause">Ⅱ Pause</button>
+                </div>
+
+                <p class="piano-help">
+                    Tap the glowing falling tiles when they reach the bottom.
+                    In Free Piano, tap any key to play a note.
+                </p>
+            </section>
+        `;
+    }
+
+    function updateStats() {
+        $("#pianoScore", board).textContent = score;
+        $("#pianoCombo", board).textContent = combo;
+        $("#pianoLives", board).textContent =
+            "♥ ".repeat(lives) + "♡ ".repeat(5 - lives);
+    }
+
+    function message(text) {
+        $("#pianoMessage", board).textContent = text;
+        status(text);
+    }
+
+    function setMode(nextMode) {
+        mode = nextMode;
+        stopGame();
+
+        $$(".piano-mode", board).forEach(button => {
+            button.classList.toggle(
+                "active",
+                button.dataset.mode === mode
+            );
+        });
+
+        $("#pianoSong", board).disabled = mode === "free";
+
+        tiles = [];
+        score = 0;
+        combo = 0;
+        lives = 5;
+        noteIndex = 0;
+        spawnTimer = 0;
+
+        $("#pianoFalling", board).innerHTML = "";
+        updateStats();
+
+        $("#pianoOverlay", board).style.display = "flex";
+
+        message(
+            mode === "free"
+                ? "Free Piano: tap any of the four keys!"
+                : "Song Challenge: follow the falling melody!"
         );
     }
 
-    function renderBlocks() {
-        board.innerHTML = `
-            <div class="block-puzzle">
-                ${blocks.map((value, index) => `
-                    <button
-                        class="block-cell ${value === 15 ? "target" : ""}"
-                        data-cell="${index}"
-                    >${value || ""}</button>
-                `).join("")}
-            </div>
+    function stopGame() {
+        running = false;
 
-            <p style="text-align:center;color:var(--muted)">
-                Arrange the numbered tiles in order.
-            </p>
-        `;
-
-        $$(".block-cell", board).forEach(element => {
-            element.addEventListener("click", () => {
-                const index = Number(element.dataset.cell);
-                const empty = blocks.indexOf(0);
-
-                const neighbours = [
-                    empty - 4,
-                    empty + 4,
-                    empty - 1,
-                    empty + 1
-                ];
-
-                const beside =
-                    neighbours.includes(index) &&
-                    !(
-                        Math.abs(empty - index) === 1 &&
-                        Math.floor(empty / 4) !== Math.floor(index / 4)
-                    );
-
-                if (!beside) return;
-
-                [blocks[index], blocks[empty]] =
-                    [blocks[empty], blocks[index]];
-
-                if (isSolvedBlocks()) {
-                    status("Solved! Well done!");
-                } else {
-                    status("Keep arranging the tiles!");
-                }
-
-                renderBlocks();
-            });
-        });
-
-        status("Tap a tile beside the empty space to move it.");
+        if (animationId !== null) {
+            cancelAnimationFrame(animationId);
+            animationId = null;
+        }
     }
 
-    function newBlocks() {
-        blocks = [
-            1,2,3,4,
-            5,6,7,8,
-            9,10,11,12,
-            13,14,15,0
-        ];
-
-        let previousEmpty = -1;
-
-        // Shuffle using valid moves so the puzzle
-        // always remains solvable.
-
-        for (let move = 0; move < 100; move++) {
-            const empty = blocks.indexOf(0);
-
-            const options = [
-                empty - 4,
-                empty + 4,
-                empty - 1,
-                empty + 1
-            ].filter(index =>
-                index >= 0 &&
-                index < 16 &&
-                !(
-                    Math.abs(empty - index) === 1 &&
-                    Math.floor(empty / 4) !== Math.floor(index / 4)
-                ) &&
-                index !== previousEmpty
-            );
-
-            const next = options[
-                Math.floor(Math.random() * options.length)
-            ];
-
-            [blocks[empty], blocks[next]] =
-                [blocks[next], blocks[empty]];
-
-            previousEmpty = empty;
-        }
-
-        if (isSolvedBlocks()) {
-            newBlocks();
+    function startGame() {
+        if (mode === "free") {
+            message("Free Piano is ready. Tap any key!");
+            $("#pianoOverlay", board).style.display = "none";
             return;
         }
 
-        renderBlocks();
+        stopGame();
+
+        score = 0;
+        combo = 0;
+        lives = 5;
+        noteIndex = 0;
+        spawnTimer = 0;
+        tiles = [];
+
+        $("#pianoFalling", board).innerHTML = "";
+        $("#pianoOverlay", board).style.display = "none";
+
+        updateStats();
+
+        running = true;
+        lastTime = 0;
+
+        message("Song Challenge started! Follow the melody!");
+
+        animationId = requestAnimationFrame(gameLoop);
     }
 
+    function spawnTile() {
+        const pattern = songs[songIndex].notes;
 
-    // ==========================================
-    // NONOGRAM GAME
-    // ==========================================
+        if (noteIndex >= pattern.length) {
+            if (tiles.length === 0) {
+                stopGame();
+                message(`Melody completed! Final score: ${score}`);
+                return;
+            }
+            return;
+        }
 
-    function renderNonogram() {
-        const target = [
-            1, 3, 5, 7, 9, 11,
-            13, 15, 17, 19, 21, 23
-        ];
+        const lane = pattern[noteIndex++];
 
-        nonogram = [];
+        const tile = {
+            lane,
+            y: -15,
+            element: document.createElement("div")
+        };
 
-        board.innerHTML = `
-            <div class="nonogram-grid">
-                ${Array.from({ length: 25 }, (_, index) => `
-                    <button
-                        class="nonogram-cell"
-                        data-n="${index}"
-                        aria-label="Puzzle square ${index + 1}"
-                    ></button>
-                `).join("")}
-            </div>
+        tile.element.className = "piano-falling-tile";
+        tile.element.textContent = ["C", "D", "E", "G"][lane];
+        tile.element.style.left = `${lane * 25}%`;
 
-            <p style="text-align:center;color:var(--muted)">
-                Reveal the hidden pattern. Find the diagonal zig-zag.
-            </p>
-        `;
+        $("#pianoFalling", board).appendChild(tile.element);
 
-        $$(".nonogram-cell", board).forEach(element => {
-            element.addEventListener("click", () => {
-                element.classList.toggle("filled");
+        tiles.push(tile);
+    }
 
-                const chosen = $$(".nonogram-cell.filled", board)
-                    .map(item => Number(item.dataset.n))
-                    .sort((a, b) => a - b);
+    function gameLoop(time) {
+        if (!running) return;
 
-                if (
-                    chosen.length === target.length &&
-                    chosen.every((value, index) => value === target[index])
-                ) {
-                    status("Pattern solved! Excellent work!");
-                }
-            });
+        if (!lastTime) lastTime = time;
+
+        const delta = Math.min(time - lastTime, 40);
+        lastTime = time;
+
+        spawnTimer += delta;
+
+        const spawnDelay = {
+            easy: 1150,
+            medium: 850,
+            hard: 650
+        }[difficulty];
+
+        if (spawnTimer >= spawnDelay) {
+            spawnTimer = 0;
+            spawnTile();
+        }
+
+        const speed = speeds[difficulty];
+
+        tiles.forEach(tile => {
+            tile.y += delta * speed * 100;
+
+            tile.element.style.top = `${tile.y}%`;
         });
 
-        status("Tap squares to mark them. Find the pattern.");
+        const missed = tiles.filter(tile => tile.y > 100);
+
+        missed.forEach(tile => {
+            tile.element.remove();
+            tiles = tiles.filter(item => item !== tile);
+
+            lives--;
+            combo = 0;
+            updateStats();
+
+            if (lives <= 0) {
+                stopGame();
+                message(`Game over! Your score was ${score}.`);
+                $("#pianoOverlay", board).style.display = "flex";
+                $("#pianoOverlay h3", board).textContent = "GAME OVER";
+                return;
+            }
+        });
+
+        if (running) {
+            animationId = requestAnimationFrame(gameLoop);
+        }
     }
 
+    function tapLane(lane) {
+        playNote(lane);
 
+        const key = board.querySelector(
+            `[data-lane="${lane}"]`
+        );
+
+        if (key) {
+            key.classList.add("piano-pressed");
+            setTimeout(() => key.classList.remove("piano-pressed"), 140);
+        }
+
+        if (mode === "free") {
+            score += 1;
+            updateStats();
+            return;
+        }
+
+        if (!running) return;
+
+        const hit = tiles.find(tile =>
+            tile.lane === lane &&
+            tile.y >= 70 &&
+            tile.y <= 105
+        );
+
+        if (hit) {
+            hit.element.remove();
+            tiles = tiles.filter(tile => tile !== hit);
+
+            score += 10 + combo;
+            combo++;
+
+            updateStats();
+            message("Perfect! Keep the rhythm!");
+        } else {
+            combo = 0;
+            lives--;
+
+            updateStats();
+            message("Missed! Keep trying!");
+
+            if (lives <= 0) {
+                stopGame();
+                message(`Game over! Your score was ${score}.`);
+                $("#pianoOverlay", board).style.display = "flex";
+                $("#pianoOverlay h3", board).textContent = "GAME OVER";
+            }
+        }
+    }
+
+    render();
+
+    board.onclick = event => {
+        const modeButton = event.target.closest("[data-mode]");
+
+        if (modeButton) {
+            setMode(modeButton.dataset.mode);
+            return;
+        }
+
+        const laneButton = event.target.closest("[data-lane]");
+
+        if (laneButton) {
+            tapLane(Number(laneButton.dataset.lane));
+            return;
+        }
+
+        const action = event.target.closest("[data-piano]");
+
+        if (!action) return;
+
+        if (action.dataset.piano === "start") {
+            startGame();
+        } else if (action.dataset.piano === "pause") {
+            if (running) {
+                stopGame();
+                message("Game paused.");
+            } else if (mode === "song") {
+                startGame();
+            }
+        } else if (action.dataset.piano === "restart") {
+            setMode(mode);
+        }
+    };
+
+    $("#pianoDifficulty", board).addEventListener("change", event => {
+        difficulty = event.target.value;
+    });
+
+    $("#pianoSong", board).addEventListener("change", event => {
+        songIndex = Number(event.target.value);
+    });
+
+    pianoCleanup = () => {
+        stopGame();
+        board.onclick = null;
+
+        if (audio) {
+            audio.close().catch(() => {});
+            audio = null;
+        }
+    };
+
+    message("Choose Free Piano or Song Challenge!");
+}
+
+    
+                    
     // ==========================================
     // GAME NAVIGATION
     // ==========================================
 
     function loadGame(game) {
         stopSudokuTimer();
+        stopPianoTiles();
 
         current = game;
 
@@ -1225,16 +1506,15 @@ top:${2 + tile.y * 7.1 - tile.layer * 0.7}%;
             sudoku: "Sudoku",
             quantum: "Quantum chess",
             mahjong: "Mahjong",
-            blocks: "Sliding Blocks",
-            nonogram: "Nonograms"
+            piano: "Purple Piano Tiles",
+            
         };
 
         const instructions = {
     sudoku: "Fill each row, column and 3×3 box with numbers 1–9 without repeating.",
-    quantum: "Enter the 3D quantum chess arena. Prepare for a new dimension of chess.",
+    quantum: "Enter the 3D quantum chess arena.",
     mahjong: "Match identical tiles to clear the board.",
-    blocks: "Slide numbered tiles into the correct order using the empty square.",
-    nonogram: "Use the pattern to uncover the hidden picture."
+    piano: "Play piano freely or challenge yourself with falling melodies!"
 };
 
         const title = $("#gameTitle");
@@ -1247,8 +1527,8 @@ top:${2 + tile.y * 7.1 - tile.layer * 0.7}%;
     sudoku: renderSudoku,
     quantum: renderQuantumChess,
     mahjong: renderMahjong,
-    blocks: newBlocks,
-    nonogram: renderNonogram
+    piano: renderPianoTiles
+    
 };
 
         if (renderers[game]) {
