@@ -1035,7 +1035,12 @@ top:${2 + tile.y * 7.1 - tile.layer * 0.7}%;
     renderMahjongBoard();
     updateMahjongStatus("Find matching pairs and clear the board!");
 }
-
+function stopPianoTiles() {
+    if (typeof pianoCleanup === "function") {
+        pianoCleanup();
+        pianoCleanup = null;
+    }
+}
 function renderPianoTiles() {
     stopPianoTiles();
 
