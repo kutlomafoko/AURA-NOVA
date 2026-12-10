@@ -1051,7 +1051,7 @@ function stopPianoTiles() {
 function renderPianoTiles() {
     stopPianoTiles();
 
-    let mode = "free";
+    let mode = "song";
     let difficulty = "easy";
     let score = 0;
     let combo = 0;
@@ -1066,19 +1066,35 @@ function renderPianoTiles() {
     let tiles = [];
 
     const songs = [
-        {
-            name: "Starlight Melody",
-            notes: [0, 1, 2, 1, 3, 2, 1, 0, 2, 3, 2, 1]
-        },
-        {
-            name: "Moonlight Dreams",
-            notes: [2, 2, 1, 0, 1, 2, 3, 2, 1, 0, 1, 3]
-        },
-        {
-            name: "Purple Galaxy",
-            notes: [0, 2, 1, 3, 2, 0, 1, 2, 3, 1, 0, 3]
-        }
-    ];
+    {
+        name: "Starlight Melody",
+        notes: [0, 1, 2, 1, 3, 2, 1, 0, 2, 3, 2, 1]
+    },
+    {
+        name: "Moonlight Dreams",
+        notes: [2, 2, 1, 0, 1, 2, 3, 2, 1, 0, 1, 3]
+    },
+    {
+        name: "Purple Galaxy",
+        notes: [0, 2, 1, 3, 2, 0, 1, 2, 3, 1, 0, 3]
+    },
+    {
+        name: "Crystal Rain",
+        notes: [3, 2, 1, 2, 0, 1, 3, 2, 0, 2, 1, 3]
+    },
+    {
+        name: "Dreamy Clouds",
+        notes: [0, 0, 2, 3, 2, 1, 0, 1, 2, 3, 1, 0]
+    },
+    {
+        name: "Neon Heartbeat",
+        notes: [1, 3, 1, 2, 0, 2, 3, 1, 0, 3, 2, 1]
+    },
+    {
+        name: "Galaxy Lights",
+        notes: [2, 0, 3, 1, 2, 3, 0, 1, 3, 2, 1, 0]
+    }
+];
 
     const speeds = {
         easy: 0.00019,
@@ -1227,8 +1243,7 @@ function renderPianoTiles() {
                 button.dataset.mode === mode
             );
         });
-
-        $("#pianoSong", board).disabled = mode === "free";
+        
 
         tiles = [];
         score = 0;
@@ -1259,11 +1274,6 @@ function renderPianoTiles() {
     }
 
     function startGame() {
-        if (mode === "free") {
-            message("Free Piano is ready. Tap any key!");
-            $("#pianoOverlay", board).style.display = "none";
-            return;
-        }
 
         stopGame();
 
@@ -1308,7 +1318,10 @@ function renderPianoTiles() {
         };
 
         tile.element.className = "piano-falling-tile";
-        tile.element.textContent = ["C", "D", "E", "G"][lane];
+tile.element.dataset.hitLane = lane;
+tile.element.textContent = ["C", "D", "E", "G"][lane];
+tile.element.style.pointerEvents = "auto";
+tile.element.style.cursor = "pointer";
         tile.element.style.left = `${lane * 25}%`;
 
         $("#pianoFalling", board).appendChild(tile.element);
@@ -1381,11 +1394,6 @@ function renderPianoTiles() {
             setTimeout(() => key.classList.remove("piano-pressed"), 140);
         }
 
-        if (mode === "free") {
-            score += 1;
-            updateStats();
-            return;
-        }
 
         if (!running) return;
 
@@ -1423,12 +1431,12 @@ function renderPianoTiles() {
     render();
 
     board.onclick = event => {
-        const modeButton = event.target.closest("[data-mode]");
+        const fallingTile = event.target.closest("[data-hit-lane]");
 
-        if (modeButton) {
-            setMode(modeButton.dataset.mode);
-            return;
-        }
+if (fallingTile) {
+    tapLane(Number(fallingTile.dataset.hitLane));
+    return;
+}
 
         const laneButton = event.target.closest("[data-lane]");
 
@@ -1451,7 +1459,7 @@ function renderPianoTiles() {
                 startGame();
             }
         } else if (action.dataset.piano === "restart") {
-            setMode(mode);
+            startGame();
         }
     };
 
