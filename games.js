@@ -602,10 +602,10 @@ updateSudokuTimer();
 // 3D QUANTUM CHESS
 // ==========================================
 
+
 function renderQuantumChess() {
     board.innerHTML = `
         <section id="quantumChessContainer">
-
             <div id="quantumChessScene">
                 <div class="quantum-loading">
                     <h2>⚛️ QUANTUM CHESS</h2>
@@ -614,28 +614,39 @@ function renderQuantumChess() {
             </div>
 
             <div class="quantum-controls">
-                <button id="quantumNewGame">
-                    ↻ New Game
-                </button>
-
-                <button id="quantumRotate">
-                    ◈ Rotate Board
-                </button>
+                <button id="quantumNewGame">↻ New Game</button>
+                <button id="quantumRotate">◈ Rotate Board</button>
             </div>
 
-            <p id="quantumStatus">
-                Quantum Chess loading...
-            </p>
-
+            <p id="quantumStatus">Quantum Chess loading...</p>
         </section>
     `;
 
     status("Welcome to the Quantum Chess arena!");
-    if (window.startQuantumChess) {
-    window.startQuantumChess();
-    }
-}
 
+    let attempts = 0;
+
+    function startWhenReady() {
+        if (typeof window.startQuantumChess === "function") {
+            window.startQuantumChess();
+            return;
+        }
+
+        attempts++;
+
+        if (attempts < 100) {
+            setTimeout(startWhenReady, 100);
+        } else {
+            const message = document.getElementById("quantumStatus");
+            if (message) {
+                message.textContent =
+                    "Quantum Chess could not load. Check quantum.js and its imports.";
+            }
+        }
+    }
+
+    startWhenReady();
+}
 
     
 function renderMahjong() {
