@@ -1286,3 +1286,254 @@ body.theme-cyan{--purple:#4bdfff;--blue:#1dafe0;--cyan:#6df6ff}body.theme-pink{-
         padding: 9px;
     }
 }
+
+/* ==========================================
+   AURA NOVA - PURPLE PIANO TILES
+========================================== */
+
+.piano-shell {
+    width: 100%;
+    max-width: 900px;
+    margin: 15px auto;
+    padding: 18px;
+    border: 1px solid rgba(165, 138, 255, .4);
+    border-radius: 24px;
+    background: linear-gradient(
+        145deg,
+        rgba(20, 15, 55, .96),
+        rgba(3, 8, 25, .98)
+    );
+    box-shadow: 0 0 30px rgba(145, 90, 255, .18);
+    color: white;
+}
+
+.piano-header,
+.piano-stats,
+.piano-modes,
+.piano-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.piano-header h2 {
+    color: #c5a7ff;
+    font-size: clamp(18px, 4vw, 26px);
+    margin: 7px 0;
+}
+
+.piano-header small,
+.piano-stats small {
+    color: #9b8cc9;
+    letter-spacing: 2px;
+}
+
+.piano-stats {
+    margin: 20px 0;
+}
+
+.piano-stats > div {
+    flex: 1;
+    min-width: 75px;
+    padding: 12px;
+    text-align: center;
+    border-radius: 14px;
+    background: rgba(130, 90, 255, .12);
+}
+
+.piano-stats strong {
+    display: block;
+    margin-top: 7px;
+    color: #62dcff;
+    font-size: 20px;
+}
+
+.piano-modes {
+    justify-content: center;
+    margin: 18px 0;
+}
+
+.piano-shell button {
+    border: 1px solid rgba(180, 145, 255, .5);
+    border-radius: 12px;
+    padding: 11px 15px;
+    background: rgba(110, 70, 210, .2);
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.piano-shell button:active,
+.piano-shell button.active,
+.piano-shell button.piano-pressed {
+    background: #895cff;
+    box-shadow: 0 0 18px #895cff;
+}
+
+.piano-settings {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 16px 0;
+}
+
+.piano-settings label {
+    flex: 1;
+    min-width: 130px;
+    color: #c8baff;
+}
+
+.piano-settings select {
+    display: block;
+    width: 100%;
+    margin-top: 7px;
+    padding: 10px;
+    border-radius: 10px;
+    background: #171333;
+    color: white;
+    border: 1px solid #8064d9;
+}
+
+.piano-message {
+    text-align: center;
+    color: #62dcff;
+    min-height: 24px;
+}
+
+.piano-playfield {
+    position: relative;
+    width: 100%;
+    height: 430px;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid rgba(165, 138, 255, .5);
+    background: linear-gradient(180deg, #100d2c, #080b20);
+    isolation: isolate;
+}
+
+.piano-lanes {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.piano-lane {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    border-radius: 0 !important;
+    border: 1px solid rgba(165, 138, 255, .2) !important;
+    background: rgba(105, 75, 190, .08) !important;
+    font-size: 22px;
+    color: #d9caff !important;
+}
+
+.piano-lane:nth-child(even) {
+    background: rgba(70, 110, 220, .08) !important;
+}
+
+.piano-lane span {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.piano-hit-line {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    top: 85%;
+    border-top: 3px solid #62dcff;
+    box-shadow: 0 0 15px #62dcff;
+    pointer-events: none;
+}
+
+.piano-falling {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.piano-falling-tile {
+    position: absolute;
+    width: 23%;
+    height: 65px;
+    border-radius: 12px;
+    border: 2px solid #d6bdff;
+    background: linear-gradient(135deg, #a879ff, #6335d8);
+    box-shadow: 0 0 20px rgba(157, 105, 255, .8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.piano-start-overlay {
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+    padding: 20px;
+    background: rgba(5, 5, 25, .86);
+    backdrop-filter: blur(8px);
+}
+
+.piano-start-overlay h3 {
+    color: #c5a7ff;
+    font-size: 23px;
+}
+
+.piano-start-overlay p {
+    color: #c5c5e8;
+}
+
+.piano-bottom {
+    justify-content: center;
+    margin-top: 17px;
+}
+
+.piano-help {
+    text-align: center;
+    color: #aaa4ca;
+    font-size: 13px;
+    margin-top: 17px;
+}
+
+.piano-restart {
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .piano-shell {
+        padding: 11px;
+    }
+
+    .piano-playfield {
+        height: 390px;
+    }
+
+    .piano-stats > div {
+        padding: 9px 5px;
+    }
+
+    .piano-header {
+        align-items: flex-start;
+    }
+
+    .piano-falling-tile {
+        height: 55px;
+    }
+}   
