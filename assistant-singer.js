@@ -7,35 +7,44 @@
     const pauseBtn = document.getElementById("auraPause");
     const replayBtn = document.getElementById("auraReplay");
     const volume = document.getElementById("auraVolume");
+    const title = document.getElementById("auraSongTitle");
 
     if (!audio || !playBtn || !pauseBtn || !replayBtn) return;
 
-    // Enable the music controls
+    // AURA NOVA PLAYLIST
+    const playlist = [
+        {
+            title: "A New Universe",
+            src: "music/aura-song-1.mp3"
+        },
+        {
+            title: "Song 2",
+            src: "music/aura-song-2.mp3"
+        }
+    ];
+
+    let currentSong = 0;
+
+    function loadSong(index) {
+        currentSong = index;
+        audio.src = playlist[currentSong].src;
+
+        if (title) {
+            title.textContent = playlist[currentSong].title;
+        }
+    }
+
+    async function playSong() {
+        try {
+            await audio.play();
+        } catch (error) {
+            console.error("AURA could not play the song:", error);
+        }
+    }
+
     playBtn.disabled = false;
     pauseBtn.disabled = false;
     replayBtn.disabled = false;
-
-    playBtn.addEventListener("click", async () => {
-        try {
-            await audio.play();
-        } catch (error) {
-            console.error("Song could not play:", error);
-        }
-    });
-
-    pauseBtn.addEventListener("click", () => {
-        audio.pause();
-    });
-
-    replayBtn.addEventListener("click", async () => {
-        audio.currentTime = 0;
-
-        try {
-            await audio.play();
-        } catch (error) {
-            console.error("Song could not replay:", error);
-        }
-    });
 
     if (volume) {
         audio.volume = Number(volume.value);
@@ -44,4 +53,26 @@
             audio.volume = Number(volume.value);
         });
     }
+
+    playBtn.addEventListener("click", playSong);
+
+    pauseBtn.addEventListener("click", () => {
+        audio.pause();
+    });
+
+    replayBtn.addEventListener("click", () => {
+        audio.currentTime = 0;
+        playSong();
+    });
+
+    // AUTOMATICALLY PLAY THE NEXT SONG
+    audio.addEventListener("ended", () => {
+        if (currentSong < playlist.length - 1) {
+            loadSong(currentSong + 1);
+            playSong();
+        }
+    });
+
+    loadSong(0);
+
 })();
