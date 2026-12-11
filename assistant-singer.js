@@ -27,30 +27,25 @@
                 [20, "The edge of everything can yield."],
                 [24, "No fear can hold me where I stand."],
                 [28, "The unknown opens like a hand."],
-
                 [32, "We rise beyond the blue tonight."],
                 [36, "We turn our courage into light."],
                 [40, "A thousand worlds are calling through."],
                 [44, "There's no limit to what we can do."],
-
                 [49, "Bright constellations cross my skin."],
                 [53, "A brand new universe begins."],
                 [57, "I hear the future call my name"],
                 [61, "And step into its living flame."],
                 [65, "No map, no wall, no final shore."],
                 [69, "The farther we go, the more there's more."],
-
                 [73, "The unknown opens like a hand."],
                 [77, "We rise beyond the blue tonight."],
                 [81, "We turn our courage into light."],
                 [85, "A thousand worlds are calling through."],
                 [89, "There's no limit to what we can do."],
-
                 [94, "If the night comes, we'll make it shine."],
                 [98, "If the road bends, we'll cross the line."],
                 [102, "Every dream is a door we choose."],
                 [106, "Every sky is ours to move through."],
-
                 [110, "We rise beyond the blue tonight."],
                 [113, "We turn our courage into light."],
                 [116, "A thousand worlds are calling through."],
@@ -58,22 +53,46 @@
             ]
         },
         {
-            title: "Song 2",
+            title: "Rising Into the Light",
             src: "music/aura-song-2.mp3",
-            lyrics: []
+            lyrics: [
+                [7, "I leave the old horizon behind,"],
+                [11, "With a thousand stars in my eyes."],
+                [16, "Every unknown road calls my name,"],
+                [20, "Every heartbeat opening wide."],
+                [24, "One step and the shadows disappear,"],
+                [28, "One breath and the whole sky is here."],
+                [32, "We are rising into the light,"],
+                [36, "Where the edge of the world shines bright."],
+                [40, "Nowhere into the dreams we can chase,"],
+                [44, "No limit to the worlds we can make."],
+                [48, "The dark turns gold as we go,"],
+                [52, "New constellations start to glow."],
+                [55, "I carry my hope through the blue,"],
+                [59, "And every horizon feels new."],
+                [63, "One step and the shadows disappear,"],
+                [67, "One breath and the whole sky is here."],
+                [71, "We are rising into the light,"],
+                [75, "Where the edge of the world shines bright."],
+                [79, "Nowhere into the dreams we can chase,"],
+                [83, "No limit to the worlds we can make."],
+                [87, "Oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh."],
+                [91, "Worlds we can make."]
+            ]
         }
     ];
 
     let currentSong = 0;
 
+    // Show the previous, current and next lyric
     function showLyrics() {
         const song = playlist[currentSong];
-        const time = audio.currentTime;
+        const time = audio.currentTime + 1;
 
         let index = -1;
 
         song.lyrics.forEach((line, i) => {
-            if (time + 2 >= line[0]) index = i;
+            if (time >= line[0]) index = i;
         });
 
         if (index === -1) {
@@ -102,6 +121,7 @@
 
         if (title) title.textContent = playlist[index].title;
         if (artist) artist.textContent = "Performed by AURA NOVA";
+        if (status) status.textContent = "READY TO PLAY";
 
         showLyrics();
     }
