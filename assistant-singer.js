@@ -73,7 +73,7 @@
         let index = -1;
 
         song.lyrics.forEach((line, i) => {
-            if (time >= line[0]) index = i;
+            if (time + 2 >= line[0]) index = i;
         });
 
         if (index === -1) {
