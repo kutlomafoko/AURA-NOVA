@@ -221,7 +221,7 @@ function animate() {
   if (root.position.y < 0) {
     root.position.y = Math.min(0, root.position.y + delta * 1.1);
     root.scale.lerp(
-      new THREE.Vector3(0.85, 0.85, 0.85),
+      new THREE.Vector3(0.15, 0.15, 0.15),
       delta * 1.5
     );
   }
