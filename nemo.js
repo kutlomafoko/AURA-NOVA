@@ -1,5 +1,5 @@
-
 import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 (() => {
   "use strict";
@@ -53,61 +53,10 @@ import * as THREE from "three";
   cyanLight.position.set(2, 1, -3);
   scene.add(cyanLight);
 
-  // Materials
-
-  const skin = new THREE.MeshStandardMaterial({
-    color: 0xf2d8d5,
-    roughness: 0.48,
-    metalness: 0.08
-  });
-
-  const silver = new THREE.MeshStandardMaterial({
-    color: 0xe4e8f5,
-    metalness: 0.82,
-    roughness: 0.22
-  });
-
-  const darkSilver = new THREE.MeshStandardMaterial({
-    color: 0x4d5270,
-    metalness: 0.8,
-    roughness: 0.3
-  });
-
-  const purple = new THREE.MeshStandardMaterial({
-    color: 0x9d67ff,
-    emissive: 0x4b13c8,
-    emissiveIntensity: 1.3,
-    metalness: 0.5,
-    roughness: 0.25
-  });
-
-  const cyan = new THREE.MeshStandardMaterial({
-    color: 0x5beaff,
-    emissive: 0x00aaff,
-    emissiveIntensity: 2.5
-  });
-
-  const hairMaterial = new THREE.MeshStandardMaterial({
-    color: 0x211b39,
-    metalness: 0.45,
-    roughness: 0.3
-  });
-
-  const eyeWhite = new THREE.MeshStandardMaterial({
-    color: 0xffffff,
-    roughness: 0.25
-  });
-
-  const iris = new THREE.MeshStandardMaterial({
-    color: 0x54dfff,
-    emissive: 0x00aaff,
-    emissiveIntensity: 1.5
-  });
-
-  const black = new THREE.MeshStandardMaterial({
-    color: 0x130d25,
-    roughness: 0.25
-  });
+  
+  // ==========================================
+  // NEMO — REAL 3D CHARACTER
+  // ==========================================
 
   const root = new THREE.Group();
   scene.add(root);
@@ -115,234 +64,69 @@ import * as THREE from "three";
   const character = new THREE.Group();
   root.add(character);
 
-  function sphere(parent, x, y, z, sx, sy, sz, material) {
-    const mesh = new THREE.Mesh(
-      new THREE.SphereGeometry(1, 32, 24),
-      material
-    );
+  const loader = new GLTFLoader();
+  let mixer = null;
+  let waveAction = null;
 
-    mesh.position.set(x, y, z);
-    mesh.scale.set(sx, sy, sz);
-    parent.add(mesh);
-    return mesh;
-  }
+  let modelLoaded = false;
 
-  function cylinder(parent, x, y, z, top, bottom, height, material) {
-    const mesh = new THREE.Mesh(
-      new THREE.CylinderGeometry(top, bottom, height, 32),
-      material
-    );
+  loader.load(
+    "models/nemo.glb",
 
-    mesh.position.set(x, y, z);
-    parent.add(mesh);
-    return mesh;
-  }
+    (gltf) => {
+      const nemoModel = gltf.scene;
 
-  function capsule(parent, x, y, z, radius, length, material) {
-    const mesh = new THREE.Mesh(
-      new THREE.CapsuleGeometry(radius, length, 6, 16),
-      material
-    );
+      // Calculate model dimensions
+      const box = new THREE.Box3().setFromObject(nemoModel);
+      const size = box.getSize(new THREE.Vector3());
+      const center = box.getCenter(new THREE.Vector3());
 
-    mesh.position.set(x, y, z);
-    parent.add(mesh);
-    return mesh;
-  }
+      // Centre the model
+      nemoModel.position.x -= center.x;
+      nemoModel.position.z -= center.z;
+      nemoModel.position.y -= box.min.y;
 
-  // ==========================================
-  // BODY
-  // ==========================================
+      // Automatically adjust model height
+      const targetHeight = 3.3;
+      const scale = targetHeight / size.y;
+      nemoModel.scale.setScalar(scale);
 
-  // Waist and torso
+      character.add(nemoModel);
 
-  cylinder(character, 0, 1.45, 0, 0.25, 0.31, 0.65, silver);
-  cylinder(character, 0, 1.95, 0, 0.34, 0.24, 0.85, silver);
+      // Load available animations
+      if (gltf.animations.length > 0) {
+        mixer = new THREE.AnimationMixer(nemoModel);
 
-  sphere(character, 0, 2.35, 0, 0.38, 0.22, 0.25, silver);
+        const idleClip = gltf.animations.find(clip =>
+          /idle|stand|breath/i.test(clip.name)
+        );
 
-  // Chest details
+        const selectedClip = idleClip || gltf.animations[0];
 
-  sphere(character, 0, 2.02, 0.235, 0.20, 0.12, 0.035, purple);
-  sphere(character, 0, 2.02, 0.27, 0.055, 0.055, 0.025, cyan);
+        mixer.clipAction(selectedClip).play();
 
-  // Neck
+        waveAction = gltf.animations.find(clip =>
+          /wave|greet|hello/i.test(clip.name)
+        );
+      }
 
-  cylinder(character, 0, 2.53, 0, 0.12, 0.12, 0.3, darkSilver);
+      modelLoaded = true;
 
-  // Shoulder pieces
+      console.log("NEMO 3D model loaded!");
+      console.log("Available animations:", gltf.animations.map(a => a.name));
+    },
 
-  sphere(character, -0.39, 2.29, 0, 0.22, 0.19, 0.22, silver);
-  sphere(character, 0.39, 2.29, 0, 0.22, 0.19, 0.22, silver);
+    undefined,
 
-  // ==========================================
-  // ARMS — MOVING JOINTS
-  // ==========================================
-
-  function createArm(side) {
-    const pivot = new THREE.Group();
-    pivot.position.set(side * 0.43, 2.25, 0);
-    character.add(pivot);
-
-    capsule(pivot, 0, -0.32, 0, 0.105, 0.42, silver);
-
-    sphere(pivot, 0, -0.58, 0, 0.13, 0.13, 0.13, darkSilver);
-
-    const forearm = new THREE.Group();
-    forearm.position.set(0, -0.6, 0);
-    pivot.add(forearm);
-
-    capsule(forearm, 0, -0.29, 0, 0.09, 0.38, silver);
-
-    sphere(forearm, 0, -0.55, 0.01, 0.105, 0.13, 0.09, skin);
-
-    // Glowing wrist band
-
-    const band = new THREE.Mesh(
-      new THREE.TorusGeometry(0.095, 0.025, 8, 24),
-      purple
-    );
-
-    band.rotation.x = Math.PI / 2;
-    band.position.set(0, -0.02, 0);
-    forearm.add(band);
-
-    return pivot;
-  }
-
-  const leftArm = createArm(-1);
-  const rightArm = createArm(1);
-
-  // ==========================================
-  // LEGS
-  // ==========================================
-
-  function createLeg(x) {
-    const leg = new THREE.Group();
-    leg.position.set(x, 1.15, 0);
-    character.add(leg);
-
-    capsule(leg, 0, -0.34, 0, 0.14, 0.48, silver);
-
-    sphere(leg, 0, -0.68, 0, 0.15, 0.15, 0.15, darkSilver);
-
-    capsule(leg, 0, -1.02, 0, 0.105, 0.48, silver);
-
-    sphere(leg, 0, -1.34, 0.08, 0.13, 0.10, 0.23, darkSilver);
-
-    return leg;
-  }
-
-  const leftLeg = createLeg(-0.17);
-  const rightLeg = createLeg(0.17);
-
-  // ==========================================
-  // BEAUTIFUL ANDROID FACE
-  // ==========================================
-
-  const head = new THREE.Group();
-  head.position.set(0, 2.95, 0);
-  character.add(head);
-
-  sphere(head, 0, 0, 0, 0.32, 0.40, 0.29, skin);
-
-  // Jaw detail
-
-  sphere(head, 0, -0.19, 0.11, 0.20, 0.12, 0.18, skin);
-
-  // Nose
-
-  sphere(head, 0, -0.015, 0.282, 0.035, 0.07, 0.035, skin);
-
-  // Eyes
-
-  const eyes = [];
-
-  function createEye(x) {
-    sphere(head, x, 0.07, 0.255, 0.095, 0.07, 0.045, eyeWhite);
-
-    const pupil = sphere(
-      head, x, 0.07, 0.292,
-      0.038, 0.043, 0.025,
-      iris
-    );
-
-    sphere(head, x, 0.07, 0.31, 0.014, 0.018, 0.012, eyeWhite);
-
-    const lid = sphere(
-      head, x, 0.07, 0.32,
-      0.096, 0.001, 0.025,
-      skin
-    );
-
-    eyes.push({ lid, pupil });
-  }
-
-  createEye(-0.125);
-  createEye(0.125);
-
-  // Eyebrows
-
-  sphere(head, -0.13, 0.18, 0.27, 0.10, 0.025, 0.025, hairMaterial);
-  sphere(head, 0.13, 0.18, 0.27, 0.10, 0.025, 0.025, hairMaterial);
-
-  // Smile
-
-  const smile = new THREE.Mesh(
-    new THREE.TorusGeometry(0.055, 0.009, 8, 24, Math.PI),
-    new THREE.MeshStandardMaterial({
-      color: 0x9c526f,
-      roughness: 0.5
-    })
+    (error) => {
+      console.error("Could not load NEMO model:", error);
+      document.getElementById("nemoMessage").textContent =
+        "NEMO's 3D model could not load. Please check the model file.";
+    }
   );
 
-  smile.position.set(0, -0.13, 0.287);
-  smile.rotation.z = Math.PI;
-  head.add(smile);
-
-  // ==========================================
-  // HAIR
-  // ==========================================
-
-  // Back of hairstyle
-
-  sphere(head, 0, 0.17, -0.12, 0.34, 0.42, 0.22, hairMaterial);
-
-  // Hair cap
-
-  sphere(head, 0, 0.31, 0.02, 0.34, 0.20, 0.31, hairMaterial);
-
-  // Side locks
-
-  sphere(head, -0.29, -0.05, -0.02, 0.09, 0.34, 0.13, hairMaterial);
-  sphere(head, 0.29, -0.05, -0.02, 0.09, 0.34, 0.13, hairMaterial);
-
-  // Fringe
-
-  sphere(head, -0.12, 0.23, 0.20, 0.16, 0.09, 0.13, hairMaterial);
-  sphere(head, 0.10, 0.25, 0.20, 0.16, 0.09, 0.13, hairMaterial);
-
-  // Purple hair decorations
-
-  sphere(head, -0.28, 0.20, 0.04, 0.035, 0.035, 0.035, purple);
-  sphere(head, 0.28, 0.20, 0.04, 0.035, 0.035, 0.035, cyan);
-
-  // ==========================================
-  // NECK AND SHOULDER LIGHTS
-  // ==========================================
-
-  sphere(character, -0.40, 2.31, 0.16, 0.055, 0.055, 0.025, cyan);
-  sphere(character, 0.40, 2.31, 0.16, 0.055, 0.055, 0.025, purple);
-
-  // Waist belt
-
-  const belt = new THREE.Mesh(
-    new THREE.TorusGeometry(0.255, 0.025, 8, 32),
-    purple
-  );
-
-  belt.rotation.x = Math.PI / 2;
-  belt.position.set(0, 1.52, 0);
-  character.add(belt);
+  root.position.y = -1.8;
+  root.scale.setScalar(0.85);
 
   // ==========================================
   // HOLOGRAPHIC STAGE
