@@ -230,3 +230,83 @@ body[data-page="assistant"] .singer-volume input {
         animation: none;
     }
 }
+
+
+/* =================================
+   SIDE FLOATING LYRICS CARD
+================================= */
+
+body[data-page="assistant"] .aura-singer-overlay {
+    left: auto;
+    right: 12px;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+    width: 155px;
+}
+
+body[data-page="assistant"] .aura-lyrics-card {
+    padding: 13px 11px;
+    border-radius: 25px 10px 25px 10px;
+    transform-origin: center;
+    animation: sideCardFloat 4s ease-in-out infinite;
+}
+
+@keyframes sideCardFloat {
+    0%, 100% {
+        transform: perspective(700px) rotateY(-9deg) translateY(0);
+    }
+    50% {
+        transform: perspective(700px) rotateY(-9deg) translateY(-7px);
+    }
+}
+
+body[data-page="assistant"] .lyrics-card-top {
+    font-size: 7px;
+    letter-spacing: 1px;
+}
+
+body[data-page="assistant"] .lyrics-song-info h3 {
+    font-size: 14px;
+}
+
+body[data-page="assistant"] .lyrics-song-info p {
+    font-size: 9px;
+}
+
+body[data-page="assistant"] .lyrics-display {
+    min-height: 55px;
+    gap: 7px;
+}
+
+body[data-page="assistant"] .lyrics-display p {
+    font-size: 9px;
+}
+
+body[data-page="assistant"] .lyrics-display .lyric-current {
+    font-size: 11px;
+}
+
+body[data-page="assistant"] .singer-controls {
+    gap: 8px;
+}
+
+body[data-page="assistant"] .singer-controls button {
+    width: 29px;
+    height: 29px;
+}
+
+body[data-page="assistant"] .singer-volume input {
+    width: 65px;
+}
+
+@media (max-width: 480px) {
+    body[data-page="assistant"] .aura-singer-overlay {
+        right: 5px;
+        width: 132px;
+    }
+
+    body[data-page="assistant"] .aura-lyrics-card {
+        padding: 11px 8px;
+    }
+}
