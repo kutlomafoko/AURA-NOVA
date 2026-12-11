@@ -11,9 +11,11 @@
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="icon.png" type="image/png">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="settings.css">
 
     <script defer src="script.js"></script>
     <script defer src="games.js"></script>
+    <script defer src="settings.js"></script>
 </head>
 
 <body data-page="settings">
@@ -29,15 +31,12 @@
             <a class="nav-link" href="index.html">
                 <span>⌂</span><small>Home</small>
             </a>
-
             <a class="nav-link" href="games.html">
                 <span>♧</span><small>Games</small>
             </a>
-
             <a class="nav-link" href="assistant.html">
                 <span>◉</span><small>Assistant</small>
             </a>
-
             <a class="nav-link active" href="settings.html">
                 <span>⚙</span><small>Settings</small>
             </a>
@@ -60,113 +59,200 @@
             <div class="top-actions">
                 <label class="search-box">
                     <span>⌕</span>
-                    <input
-                        id="globalSearch"
-                        type="search"
+                    <input id="globalSearch" type="search"
                         placeholder="Search games, pages..."
-                        aria-label="Search AURA NOVA"
-                    >
+                        aria-label="Search AURA NOVA">
                 </label>
 
-                <button class="icon-button" id="notificationButton" aria-label="Notifications">
+                <button class="icon-button" id="notificationButton"
+                    aria-label="Notifications">
                     ♧<i class="notification-dot"></i>
                 </button>
 
-                <a class="icon-button" href="profile.html" aria-label="Profile">◎</a>
+                <a class="icon-button" href="profile.html"
+                    aria-label="Profile">◎</a>
             </div>
         </header>
 
-        <section class="page-content glass">
+        <section class="settings-universe">
 
-            <span class="eyebrow">PERSONALISE YOUR SPACE</span>
-
-            <h1 class="page-title">Settings</h1>
-
-            <p class="page-subtitle">
-                Adjust the AURA NOVA interface on this device.
-            </p>
-
-            <div class="content-card">
-
-                <div class="settings-row">
-                    <div>
-                        <b>Colour theme</b>
-                        <p>Choose your holographic accent</p>
-                    </div>
-
-                    <div class="theme-swatches">
-                        <button class="swatch purple" data-theme="purple" aria-label="Purple theme"></button>
-                        <button class="swatch cyan" data-theme="cyan" aria-label="Cyan theme"></button>
-                        <button class="swatch pink" data-theme="pink" aria-label="Pink theme"></button>
-                    </div>
-                </div>
-
-                <div class="settings-row">
-                    <div>
-                        <b>Voice greeting</b>
-                        <p>Enable spoken greetings when you press the voice control</p>
-                    </div>
-
-                    <button class="primary-button" id="settingsVoice">
-                        Test voice
-                    </button>
-                </div>
-
-                <div class="settings-row">
-                    <div>
-                        <b>Motion effects</b>
-                        <p>Use animated holographic effects</p>
-                    </div>
-
-                    <label>
-                        <input type="checkbox" id="motionToggle" checked>
-                        On
-                    </label>
-                </div>
-
-                <div class="settings-row">
-                    <div>
-                        <b>Reset preferences</b>
-                        <p>Restore the default purple-blue theme</p>
-                    </div>
-
-                    <button class="game-button" id="resetSettings">
-                        Reset
-                    </button>
-                </div>
-
+            <div class="settings-heading">
+                <span class="eyebrow">AURA NOVA / CONTROL CENTRE</span>
+                <h1>Settings <span>Universe</span></h1>
+                <p>Shape your digital experience.</p>
             </div>
 
-            <script>
-                const applyTheme = t => {
-                    document.body.classList.remove('theme-cyan', 'theme-pink');
+            <div class="settings-layout">
 
-                    if (t !== 'purple') {
-                        document.body.classList.add('theme-' + t);
-                    }
+                <aside class="settings-menu glass">
+                    <div class="settings-menu-title">
+                        <span class="menu-orb">✧</span>
+                        <div>
+                            <b>Control Panel</b>
+                            <small>PERSONAL SPACE</small>
+                        </div>
+                    </div>
 
-                    localStorage.setItem('auraTheme', t);
-                };
+                    <button class="settings-tab active"
+                        data-panel="appearance">
+                        <span>◈</span> Appearance
+                    </button>
 
-                document.querySelectorAll('[data-theme]').forEach(b => {
-                    b.onclick = () => applyTheme(b.dataset.theme);
-                });
+                    <button class="settings-tab"
+                        data-panel="sound">
+                        <span>♫</span> Sound & Voice
+                    </button>
 
-                applyTheme(localStorage.getItem('auraTheme') || 'purple');
+                    <button class="settings-tab"
+                        data-panel="notifications">
+                        <span>♧</span> Notifications
+                    </button>
 
-                document.getElementById('settingsVoice').onclick = () => {
-                    say('Hello! Your AURA NOVA voice test is working.');
-                };
+                    <button class="settings-tab"
+                        data-panel="animations">
+                        <span>✧</span> Animations
+                    </button>
 
-                document.getElementById('resetSettings').onclick = () => {
-                    applyTheme('purple');
-                    document.getElementById('motionToggle').checked = true;
-                };
+                    <button class="settings-tab"
+                        data-panel="language">
+                        <span>◎</span> Language
+                    </button>
 
-                document.getElementById('motionToggle').onchange = e => {
-                    document.body.classList.toggle('reduce-motion', !e.target.checked);
-                };
-            </script>
+                    <div class="settings-menu-footer">
+                        <span class="online-dot"></span>
+                        SYSTEM ONLINE
+                    </div>
+                </aside>
+
+                <div class="settings-main glass">
+
+                    <section class="settings-panel active"
+                        id="panel-appearance">
+                        <span class="panel-eyebrow">01 / PERSONALISATION</span>
+                        <h2>Appearance</h2>
+                        <p>Give your AURA NOVA universe its own identity.</p>
+
+                        <div class="setting-card">
+                            <div>
+                                <b>Accent colour</b>
+                                <small>Choose your holographic colour.</small>
+                            </div>
+
+                            <div class="theme-swatches">
+                                <button class="swatch purple"
+                                    data-theme="purple"
+                                    aria-label="Purple theme"></button>
+                                <button class="swatch cyan"
+                                    data-theme="cyan"
+                                    aria-label="Cyan theme"></button>
+                                <button class="swatch pink"
+                                    data-theme="pink"
+                                    aria-label="Pink theme"></button>
+                            </div>
+                        </div>
+
+                        <div class="setting-card">
+                            <div>
+                                <b>Interface style</b>
+                                <small>Liquid glass is your current design.</small>
+                            </div>
+                            <span class="setting-value">LIQUID GLASS</span>
+                        </div>
+                    </section>
+
+                    <section class="settings-panel"
+                        id="panel-sound">
+                        <span class="panel-eyebrow">02 / AUDIO SYSTEM</span>
+                        <h2>Sound & Voice</h2>
+                        <p>Manage the sounds and voice experience.</p>
+
+                        <div class="setting-card">
+                            <div>
+                                <b>Test AURA voice</b>
+                                <small>Hear a sample greeting.</small>
+                            </div>
+                            <button class="settings-action"
+                                id="settingsVoice">Test voice</button>
+                        </div>
+
+                        <div class="setting-card">
+                            <div>
+                                <b>Sound effects</b>
+                                <small>Allow interface sound effects.</small>
+                            </div>
+                            <label class="glass-switch">
+                                <input type="checkbox" id="soundToggle" checked>
+                                <span></span>
+                            </label>
+                        </div>
+                    </section>
+
+                    <section class="settings-panel"
+                        id="panel-notifications">
+                        <span class="panel-eyebrow">03 / ALERT SYSTEM</span>
+                        <h2>Notifications</h2>
+                        <p>Choose whether AURA NOVA can show alerts.</p>
+
+                        <div class="setting-card">
+                            <div>
+                                <b>App notifications</b>
+                                <small>Allow notifications from this app.</small>
+                            </div>
+                            <label class="glass-switch">
+                                <input type="checkbox"
+                                    id="notificationToggle" checked>
+                                <span></span>
+                            </label>
+                        </div>
+                    </section>
+
+                    <section class="settings-panel"
+                        id="panel-animations">
+                        <span class="panel-eyebrow">04 / VISUAL SYSTEM</span>
+                        <h2>Animations</h2>
+                        <p>Control the motion in your digital universe.</p>
+
+                        <div class="setting-card">
+                            <div>
+                                <b>Holographic effects</b>
+                                <small>Enable animated visual effects.</small>
+                            </div>
+                            <label class="glass-switch">
+                                <input type="checkbox"
+                                    id="motionToggle" checked>
+                                <span></span>
+                            </label>
+                        </div>
+                    </section>
+
+                    <section class="settings-panel"
+                        id="panel-language">
+                        <span class="panel-eyebrow">05 / LANGUAGE SYSTEM</span>
+                        <h2>Language</h2>
+                        <p>Choose your preferred interface language.</p>
+
+                        <div class="setting-card">
+                            <div>
+                                <b>Display language</b>
+                                <small>Choose a language for the interface.</small>
+                            </div>
+
+                            <select id="languageSelect">
+                                <option value="en">English</option>
+                                <option value="fr">French</option>
+                                <option value="pt">Portuguese</option>
+                                <option value="es">Spanish</option>
+                            </select>
+                        </div>
+                    </section>
+
+                    <div class="settings-reset">
+                        <span>Restore your default preferences</span>
+                        <button id="resetSettings">Reset settings</button>
+                    </div>
+
+                </div>
+            </div>
 
         </section>
 
