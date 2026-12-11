@@ -1,0 +1,453 @@
+
+/* =========================================
+   AURA NOVA — LIQUID GLASS SETTINGS UNIVERSE
+========================================= */
+
+body[data-page="settings"] {
+    --settings-purple: #a879ff;
+    --settings-cyan: #55e7ff;
+    --settings-glow: rgba(154, 100, 255, .22);
+    --settings-panel: rgba(16, 20, 48, .66);
+}
+
+body[data-page="settings"] .settings-universe {
+    position: relative;
+    min-height: 85vh;
+    padding: 35px 25px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+body[data-page="settings"] .settings-universe::before,
+body[data-page="settings"] .settings-universe::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .35;
+    z-index: -1;
+    pointer-events: none;
+}
+
+body[data-page="settings"] .settings-universe::before {
+    background: #782cff;
+    top: 80px;
+    left: 5%;
+}
+
+body[data-page="settings"] .settings-universe::after {
+    background: #008cff;
+    bottom: 20px;
+    right: 5%;
+}
+
+/* HEADER */
+
+body[data-page="settings"] .settings-heading {
+    margin-bottom: 32px;
+}
+
+body[data-page="settings"] .settings-heading h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin: 12px 0;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    color: #fff;
+}
+
+body[data-page="settings"] .settings-heading h1 span {
+    background: linear-gradient(100deg, #bd8cff, #5ceaff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+body[data-page="settings"] .settings-heading p {
+    color: #9ca9c9;
+    margin: 0;
+}
+
+/* MAIN LAYOUT */
+
+body[data-page="settings"] .settings-layout {
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr);
+    gap: 22px;
+    align-items: stretch;
+}
+
+/* GLASS SIDEBAR */
+
+body[data-page="settings"] .settings-menu,
+body[data-page="settings"] .settings-main {
+    background: var(--settings-panel);
+    border: 1px solid rgba(184, 155, 255, .19);
+    border-radius: 25px;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow:
+        0 15px 50px rgba(0, 0, 0, .24),
+        inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+
+body[data-page="settings"] .settings-menu {
+    padding: 20px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+body[data-page="settings"] .settings-menu-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 10px 22px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(255,255,255,.09);
+}
+
+body[data-page="settings"] .menu-orb {
+    width: 43px;
+    height: 43px;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 25px;
+    background: linear-gradient(135deg, #9e69ff, #3a9fff);
+    box-shadow: 0 0 25px var(--settings-glow);
+}
+
+body[data-page="settings"] .settings-menu-title b {
+    display: block;
+    color: #fff;
+    font-size: 14px;
+}
+
+body[data-page="settings"] .settings-menu-title small {
+    display: block;
+    color: #8290b5;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    margin-top: 5px;
+}
+
+/* SIDEBAR BUTTONS */
+
+body[data-page="settings"] .settings-tab {
+    border: 1px solid transparent;
+    background: transparent;
+    color: #aeb9d7;
+    padding: 15px 13px;
+    border-radius: 14px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+body[data-page="settings"] .settings-tab span {
+    font-size: 20px;
+    color: #a98aff;
+    width: 22px;
+    text-align: center;
+}
+
+body[data-page="settings"] .settings-tab:hover {
+    background: rgba(160, 115, 255, .12);
+    color: #fff;
+    border-color: rgba(169, 138, 255, .2);
+}
+
+body[data-page="settings"] .settings-tab.active {
+    color: #fff;
+    background: linear-gradient(
+        110deg,
+        rgba(157, 105, 255, .25),
+        rgba(55, 188, 255, .10)
+    );
+    border-color: rgba(164, 130, 255, .38);
+    box-shadow: 0 0 22px rgba(140, 91, 255, .12);
+}
+
+body[data-page="settings"] .settings-menu-footer {
+    margin-top: auto;
+    padding: 22px 10px 5px;
+    color: #8290b5;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* MAIN PANEL */
+
+body[data-page="settings"] .settings-main {
+    padding: 30px;
+    min-width: 0;
+}
+
+body[data-page="settings"] .panel-eyebrow {
+    color: #b18bff;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+body[data-page="settings"] .settings-panel {
+    display: none;
+    animation: settingsFade .35s ease;
+}
+
+body[data-page="settings"] .settings-panel.active {
+    display: block;
+}
+
+body[data-page="settings"] .settings-panel h2 {
+    color: #fff;
+    font-size: 28px;
+    margin: 12px 0 8px;
+}
+
+body[data-page="settings"] .settings-panel > p {
+    color: #929fbd;
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+@keyframes settingsFade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* SETTING CARDS */
+
+body[data-page="settings"] .setting-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, .045);
+    border: 1px solid rgba(255, 255, 255, .085);
+    transition: .25s ease;
+}
+
+body[data-page="settings"] .setting-card:hover {
+    background: rgba(155, 112, 255, .09);
+    border-color: rgba(155, 112, 255, .25);
+}
+
+body[data-page="settings"] .setting-card b {
+    color: #f4f1ff;
+    display: block;
+    font-size: 14px;
+}
+
+body[data-page="settings"] .setting-card small {
+    color: #929fbd;
+    display: block;
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+body[data-page="settings"] .setting-value {
+    color: #74e6ff;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* COLOUR SWATCHES */
+
+body[data-page="settings"] .theme-swatches {
+    display: flex;
+    gap: 11px;
+}
+
+body[data-page="settings"] .swatch {
+    width: 30px;
+    height: 30px;
+    border: 2px solid rgba(255,255,255,.35);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: .2s;
+}
+
+body[data-page="settings"] .swatch:hover {
+    transform: scale(1.15);
+}
+
+body[data-page="settings"] .swatch.purple {
+    background: linear-gradient(135deg, #b36aff, #6838d8);
+}
+
+body[data-page="settings"] .swatch.cyan {
+    background: linear-gradient(135deg, #70f3ff, #168bff);
+}
+
+body[data-page="settings"] .swatch.pink {
+    background: linear-gradient(135deg, #ff8bd7, #a34cff);
+}
+
+/* ACTION BUTTONS */
+
+body[data-page="settings"] .settings-action,
+body[data-page="settings"] .settings-reset button {
+    border: 1px solid rgba(165, 132, 255, .4);
+    background: linear-gradient(120deg, #8955ec, #477dff);
+    color: #fff;
+    padding: 11px 17px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: .25s;
+}
+
+body[data-page="settings"] .settings-action:hover,
+body[data-page="settings"] .settings-reset button:hover {
+    box-shadow: 0 0 22px rgba(135, 98, 255, .45);
+    transform: translateY(-2px);
+}
+
+/* GLASS SWITCHES */
+
+body[data-page="settings"] .glass-switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 26px;
+    flex-shrink: 0;
+}
+
+body[data-page="settings"] .glass-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+body[data-page="settings"] .glass-switch span {
+    position: absolute;
+    inset: 0;
+    border-radius: 30px;
+    background: #343b55;
+    border: 1px solid rgba(255,255,255,.15);
+    cursor: pointer;
+    transition: .25s;
+}
+
+body[data-page="settings"] .glass-switch span::before {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    left: 3px;
+    top: 3px;
+    border-radius: 50%;
+    background: #d4d8ec;
+    transition: .25s;
+}
+
+body[data-page="settings"] .glass-switch input:checked + span {
+    background: linear-gradient(100deg, #914dff, #26caff);
+}
+
+body[data-page="settings"] .glass-switch input:checked + span::before {
+    transform: translateX(21px);
+    background: white;
+    box-shadow: 0 0 12px #fff;
+}
+
+/* LANGUAGE SELECT */
+
+body[data-page="settings"] #languageSelect {
+    background: #171b36;
+    color: #fff;
+    border: 1px solid rgba(169, 138, 255, .4);
+    padding: 11px;
+    border-radius: 10px;
+    outline: none;
+}
+
+/* RESET AREA */
+
+body[data-page="settings"] .settings-reset {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255,255,255,.09);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    color: #929fbd;
+    font-size: 12px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 850px) {
+    body[data-page="settings"] .settings-universe {
+        padding: 25px 15px;
+    }
+
+    body[data-page="settings"] .settings-layout {
+        grid-template-columns: 1fr;
+    }
+
+    body[data-page="settings"] .settings-menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    body[data-page="settings"] .settings-menu-title,
+    body[data-page="settings"] .settings-menu-footer {
+        grid-column: 1 / -1;
+    }
+
+    body[data-page="settings"] .settings-tab {
+        padding: 13px 9px;
+        font-size: 11px;
+    }
+
+    body[data-page="settings"] .settings-main {
+        padding: 22px 17px;
+    }
+}
+
+@media (max-width: 420px) {
+    body[data-page="settings"] .setting-card {
+        padding: 15px 12px;
+        gap: 8px;
+    }
+
+    body[data-page="settings"] .settings-panel h2 {
+        font-size: 23px;
+    }
+
+    body[data-page="settings"] .settings-reset {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* REDUCED MOTION */
+
+body[data-page="settings"].reduce-motion *,
+body[data-page="settings"].reduce-motion *::before,
+body[data-page="settings"].reduce-motion *::after {
+    animation: none !important;
+    transition: none !important;
+}
