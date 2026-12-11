@@ -132,6 +132,18 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
   // HOLOGRAPHIC STAGE
   // ==========================================
 
+  const cyan = new THREE.MeshBasicMaterial({
+  color: 0x66e5ff,
+  transparent: true,
+  opacity: 0.85
+});
+
+const purple = new THREE.MeshBasicMaterial({
+  color: 0xa78bfa,
+  transparent: true,
+  opacity: 0.85
+});
+  
   const floor = new THREE.Mesh(
     new THREE.CircleGeometry(1.15, 64),
     new THREE.MeshBasicMaterial({
@@ -177,93 +189,70 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
   }
 
   // ==========================================
-  // ANIMATION
-  // ==========================================
+// NEMO MODEL ANIMATION
+// ==========================================
 
-  let clock = new THREE.Clock();
-  let waving = false;
-  let talking = false;
-  let waveTimer = 0;
+const clock = new THREE.Clock();
 
-  root.position.y = -1.8;
-  root.scale.setScalar(0.85);
+let waving = false;
+let waveTimer = 0;
 
-  function greet() {
-    waving = true;
-    waveTimer = 0;
+function greet() {
+  if (!modelLoaded) return;
+
+  waving = true;
+  waveTimer = 0;
+
+  if (mixer && waveAction) {
+    const action = mixer.clipAction(waveAction);
+    action.reset();
+    action.fadeIn(0.3);
+    action.play();
   }
+}
 
-  function animate() {
-    requestAnimationFrame(animate);
+function animate() {
+  requestAnimationFrame(animate);
 
-    const time = clock.getElapsedTime();
+  const delta = clock.getDelta();
+  const time = clock.elapsedTime;
 
-    // Entrance
-
-    if (root.position.y < 0) {
-      root.position.y += 0.025;
-      root.scale.lerp(new THREE.Vector3(1, 1, 1), 0.035);
-    }
-
-    // Gentle floating
-
-    character.position.y = Math.sin(time * 1.3) * 0.035;
-
-    // Head movements
-
-    head.rotation.y = Math.sin(time * 0.5) * 0.07;
-    head.rotation.z = Math.sin(time * 0.7) * 0.015;
-
-    // Idle arm movement
-
-    leftArm.rotation.z = -0.08 + Math.sin(time * 1.2) * 0.035;
-
-    if (!waving) {
-      rightArm.rotation.z = 0.08 + Math.sin(time * 1.2) * 0.035;
-    }
-
-    // Wave
-
-    if (waving) {
-      waveTimer += 0.045;
-
-      rightArm.rotation.z =
-        -0.9 + Math.sin(time * 9) * 0.25;
-
-      rightArm.rotation.x = Math.sin(time * 9) * 0.16;
-
-      if (waveTimer > 2.4) {
-        waving = false;
-        rightArm.rotation.x = 0;
-        rightArm.rotation.z = 0.08;
-      }
-    }
-
-    // Blinking
-
-    const blink = Math.pow(
-      Math.max(0, Math.sin(time * 1.8 + 1)),
-      60
+  // Entrance animation
+  if (root.position.y < 0) {
+    root.position.y = Math.min(0, root.position.y + delta * 1.1);
+    root.scale.lerp(
+      new THREE.Vector3(0.85, 0.85, 0.85),
+      delta * 1.5
     );
-
-    eyes.forEach(({ lid }) => {
-      lid.scale.y = 0.001 + blink * 0.065;
-      lid.position.y = 0.07;
-    });
-
-    // Particle movement
-
-    particles.children.forEach((particle, i) => {
-      particle.position.y += Math.sin(time + i) * 0.0008;
-      particle.rotation.y += 0.008;
-    });
-
-    stageRing.rotation.z = time * 0.12;
-
-    renderer.render(scene, camera);
   }
 
-  animate();
+  // Gentle floating
+  character.position.y = Math.sin(time * 1.3) * 0.035;
+
+  // Imported model animations
+  if (mixer) {
+    mixer.update(delta);
+  }
+
+  if (waving) {
+    waveTimer += delta;
+
+    if (waveTimer > 2.5) {
+      waving = false;
+    }
+  }
+
+  particles.children.forEach((particle, i) => {
+    particle.position.y += Math.sin(time + i) * 0.0008;
+    particle.rotation.y += 0.008;
+  });
+
+  stageRing.rotation.z = time * 0.12;
+
+  renderer.render(scene, camera);
+}
+
+animate();
 
   // ==========================================
   // RESPONSIVE RESIZE
